@@ -171,6 +171,9 @@ bool libEFA54406_gv_is_nobuild;
 bool libEFA54406_gv_is_blocking;
 bool libEFA54406_gv_is_protoss;
 bool libEFA54406_gv_is_first_mission;
+bool libEFA54406_gv_command_mode_is_enabled;
+bool libEFA54406_gv_auto_mode_is_enabled;
+bool libEFA54406_gv_mode_loaded;
 
 // Function Declarations
 void libEFA54406_gf_create_action_0_arg (string lp_action_name, bool lp_action_active, string lp_action_description, int lp_action_uses);
@@ -317,6 +320,9 @@ trigger libEFA54406_gt_ClearQueue;
 trigger libEFA54406_gt_InitLoad;
 trigger libEFA54406_gt_Savebackupbankinit;
 trigger libEFA54406_gt_Savebackupbank;
+trigger libEFA54406_gt_PlayerChoosesMode;
+trigger libEFA54406_gt_ToggleGameMode;
+trigger libEFA54406_gt_ChangeProductionCost;
 
 // Library Initialization
 void libEFA54406_InitVariables ();
