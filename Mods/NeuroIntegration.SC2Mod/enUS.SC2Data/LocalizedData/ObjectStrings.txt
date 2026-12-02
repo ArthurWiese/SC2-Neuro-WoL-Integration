@@ -380,6 +380,7 @@ Sound/Name/Goliath_What222=Goliath_What
 Sound/Name/Goliath_Yes2=Goliath_Yes
 Sound/Name/Goliath_Yes22=Goliath_Yes
 Sound/Name/Goliath_Yes222=Goliath_Yes
+Sound/Name/NeuroIntegrationCredits=NeuroIntegrationCredits
 Sound/Name/VikingFighter_AttackImpact2=VikingFighter_AttackImpact
 Sound/Name/VikingFighter_AttackImpact22=VikingFighter_AttackImpact
 Sound/Name/VikingFighter_AttackImpact222=VikingFighter_AttackImpact

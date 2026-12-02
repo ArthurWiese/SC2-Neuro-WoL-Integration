@@ -252,6 +252,11 @@
         <AssetArray File="LocalizedData\Sounds\TerranVO\CampaignUnits\Goliath\Goliath_Yes04.ogg" FacialAnim="Goliath_Yes04"/>
         <AssetArray File="LocalizedData\Sounds\TerranVO\CampaignUnits\Goliath\Goliath_Yes05.ogg" FacialAnim="Goliath_Yes05"/>
     </CSound>
+    <CSound id="NeuroIntegrationCredits" parent="MUSIC">
+        <AssetArray File="Assets\Music\A Peaceful Death (Ending), DDPDOJ BL.ogg" FacialGroup=""/>
+        <AssetArray File="Assets\Music\Main Theme, TBoUT2.ogg" FacialGroup=""/>
+        <Volume value="2.000000,2.000000"/>
+    </CSound>
     <CSound id="VikingFighter_AttackImpact2" parent="Combat">
         <EditorCategories value="Race:Terran"/>
         <AssetArray File="Assets\Sounds\Terran\SharedEffects\Explosions\Terran_ExplosionSmall0.wav" Pitch="-3.000000,3.000000"/>

@@ -150,6 +150,9 @@ void libEFA54406_InitVariables () {
     libEFA54406_gv_displayNameText = StringExternal("Param/Value/lib_EFA54406_27B19F2C");
     libEFA54406_gv_command_mode_is_enabled = true;
     libEFA54406_gv_auto_mode_is_enabled = true;
+    libEFA54406_gv_credits_dialog = c_invalidDialogId;
+    libEFA54406_gv_credits_dialog_donation_button = c_invalidDialogControlId;
+    libEFA54406_gv_credits_dialog_game_credits_button = c_invalidDialogControlId;
 }
 
 // Functions
@@ -184,12 +187,10 @@ bool auto_libEFA54406_gf_create_action_0_arg_TriggerFunc (bool testConds, bool r
         Wait(0.01, c_timeGame);
     }
     libEFA54406_gv_bankwriteallowed = false;
-    BankLoad("NeuroIntegration", 1);
-    BankWait(BankLastCreated());
-    BankValueSetFromFlag(BankLastCreated(), "possible_actions", (lp_action_name + "_active"), lp_action_active);
-    BankValueSetFromString(BankLastCreated(), "possible_actions", (lp_action_name + "_description"), lp_action_description);
-    BankValueSetFromInt(BankLastCreated(), "possible_actions", (lp_action_name + "_uses"), lp_action_uses);
-    BankSave(BankLastCreated());
+    BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_active"), lp_action_active);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_description"), lp_action_description);
+    BankValueSetFromInt(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_uses"), lp_action_uses);
+    BankSave(libEFA54406_gv_neuroIntegration);
     libEFA54406_gv_bankwriteallowed = true;
     return true;
 }
@@ -228,13 +229,11 @@ bool auto_libEFA54406_gf_create_action_1_arg_TriggerFunc (bool testConds, bool r
         Wait(0.01, c_timeGame);
     }
     libEFA54406_gv_bankwriteallowed = false;
-    BankLoad("NeuroIntegration", 1);
-    BankWait(BankLastCreated());
-    BankValueSetFromFlag(BankLastCreated(), "possible_actions", (lp_action_name + "_active"), lp_action_active);
-    BankValueSetFromString(BankLastCreated(), "possible_actions", (lp_action_name + "_description"), lp_action_description);
-    BankValueSetFromString(BankLastCreated(), "possible_actions", (lp_action_name + "_arg_1"), lp_action_argument_1_type);
-    BankValueSetFromInt(BankLastCreated(), "possible_actions", (lp_action_name + "_uses"), lp_action_uses);
-    BankSave(BankLastCreated());
+    BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_active"), lp_action_active);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_description"), lp_action_description);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_arg_1"), lp_action_argument_1_type);
+    BankValueSetFromInt(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_uses"), lp_action_uses);
+    BankSave(libEFA54406_gv_neuroIntegration);
     libEFA54406_gv_bankwriteallowed = true;
     return true;
 }
@@ -276,14 +275,12 @@ bool auto_libEFA54406_gf_create_action_2_arg_TriggerFunc (bool testConds, bool r
         Wait(0.01, c_timeGame);
     }
     libEFA54406_gv_bankwriteallowed = false;
-    BankLoad("NeuroIntegration", 1);
-    BankWait(BankLastCreated());
-    BankValueSetFromFlag(BankLastCreated(), "possible_actions", (lp_action_name + "_active"), lp_action_active);
-    BankValueSetFromString(BankLastCreated(), "possible_actions", (lp_action_name + "_description"), lp_action_description);
-    BankValueSetFromString(BankLastCreated(), "possible_actions", (lp_action_name + "_arg_1"), lp_action_argument_1_type);
-    BankValueSetFromString(BankLastCreated(), "possible_actions", (lp_action_name + "_arg_2"), lp_action_argument_2_type);
-    BankValueSetFromInt(BankLastCreated(), "possible_actions", (lp_action_name + "_uses"), lp_action_uses);
-    BankSave(BankLastCreated());
+    BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_active"), lp_action_active);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_description"), lp_action_description);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_arg_1"), lp_action_argument_1_type);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_arg_2"), lp_action_argument_2_type);
+    BankValueSetFromInt(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_uses"), lp_action_uses);
+    BankSave(libEFA54406_gv_neuroIntegration);
     libEFA54406_gv_bankwriteallowed = true;
     return true;
 }
@@ -328,15 +325,13 @@ bool auto_libEFA54406_gf_create_action_3_arg_TriggerFunc (bool testConds, bool r
         Wait(0.01, c_timeGame);
     }
     libEFA54406_gv_bankwriteallowed = false;
-    BankLoad("NeuroIntegration", 1);
-    BankWait(BankLastCreated());
-    BankValueSetFromFlag(BankLastCreated(), "possible_actions", (lp_action_name + "_active"), lp_action_active);
-    BankValueSetFromString(BankLastCreated(), "possible_actions", (lp_action_name + "_description"), lp_action_description);
-    BankValueSetFromString(BankLastCreated(), "possible_actions", (lp_action_name + "_arg_1"), lp_action_argument_1_type);
-    BankValueSetFromString(BankLastCreated(), "possible_actions", (lp_action_name + "_arg_2"), lp_action_argument_2_type);
-    BankValueSetFromString(BankLastCreated(), "possible_actions", (lp_action_name + "_arg_3"), lp_action_argument_3_type);
-    BankValueSetFromInt(BankLastCreated(), "possible_actions", (lp_action_name + "_uses"), lp_action_uses);
-    BankSave(BankLastCreated());
+    BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_active"), lp_action_active);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_description"), lp_action_description);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_arg_1"), lp_action_argument_1_type);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_arg_2"), lp_action_argument_2_type);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_arg_3"), lp_action_argument_3_type);
+    BankValueSetFromInt(libEFA54406_gv_neuroIntegration, "possible_actions", (lp_action_name + "_uses"), lp_action_uses);
+    BankSave(libEFA54406_gv_neuroIntegration);
     libEFA54406_gv_bankwriteallowed = true;
     return true;
 }
@@ -378,14 +373,12 @@ bool auto_libEFA54406_gf_create_force_action_TriggerFunc (bool testConds, bool r
         Wait(0.01, c_timeGame);
     }
     libEFA54406_gv_bankwriteallowed = false;
-    BankLoad("NeuroIntegration", 1);
-    BankWait(BankLastCreated());
-    BankValueSetFromString(BankLastCreated(), "force_action", (lp_force_action_name + "_actions"), lp_actions);
-    BankValueSetFromString(BankLastCreated(), "force_action", (lp_force_action_name + "_state"), lp_state);
-    BankValueSetFromString(BankLastCreated(), "force_action", (lp_force_action_name + "_query"), lp_query);
-    BankValueSetFromFlag(BankLastCreated(), "force_action", (lp_force_action_name + "_ephemeral_context"), lp_ephemeral_context);
-    BankValueSetFromString(BankLastCreated(), "force_action", (lp_force_action_name + "_priority"), lp_priority);
-    BankSave(BankLastCreated());
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "force_action", (lp_force_action_name + "_actions"), lp_actions);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "force_action", (lp_force_action_name + "_state"), lp_state);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "force_action", (lp_force_action_name + "_query"), lp_query);
+    BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "force_action", (lp_force_action_name + "_ephemeral_context"), lp_ephemeral_context);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "force_action", (lp_force_action_name + "_priority"), lp_priority);
+    BankSave(libEFA54406_gv_neuroIntegration);
     libEFA54406_gv_bankwriteallowed = true;
     return true;
 }
@@ -422,12 +415,10 @@ bool auto_libEFA54406_gf_create_context_TriggerFunc (bool testConds, bool runAct
         Wait(0.01, c_timeGame);
     }
     libEFA54406_gv_bankwriteallowed = false;
-    BankLoad("NeuroIntegration", 1);
-    BankWait(BankLastCreated());
-    BankValueSetFromFlag(BankLastCreated(), "game_context", (lp_context_name + "_new"), true);
-    BankValueSetFromString(BankLastCreated(), "game_context", lp_context_name, lp_context);
-    BankValueSetFromFlag(BankLastCreated(), "game_context", (lp_context_name + "_silent"), lp_silent);
-    BankSave(BankLastCreated());
+    BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "game_context", (lp_context_name + "_new"), true);
+    BankValueSetFromString(libEFA54406_gv_neuroIntegration, "game_context", lp_context_name, lp_context);
+    BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "game_context", (lp_context_name + "_silent"), lp_silent);
+    BankSave(libEFA54406_gv_neuroIntegration);
     libEFA54406_gv_bankwriteallowed = true;
     return true;
 }
@@ -1901,7 +1892,7 @@ bool auto_libEFA54406_gf_create_ability_choice_TriggerFunc (bool testConds, bool
     }
 
     libEFA54406_gf_create_action_1_arg("upgrade_ability", true, "Choose an ability to upgrade", "string(" + lv_choice_action + ")", 1);
-    lv_choice_action_description = ("At the start of every mission you can upgrade an ability. Abilities have powerful effects and use a regenerating Energy resource. You must now make your choice. Important note: You will not be able to fully upgrade every ability so consider carefully: " + lv_choice_action_description);
+    lv_choice_action_description = ("At the start of every mission you can upgrade an ability. Abilities have powerful effects and use a regenerating Energy resource. You must now make your choice. Important note: You will not be able to fully upgrade every ability so consider carefully, maybe discuss with the player first. " + lv_choice_action_description);
     if ((libEFA54406_gv_command_mode_is_enabled == false)) {
         libEFA54406_gf_create_context("choose_ability_context", lv_choice_action_description, false);
     }
@@ -9081,6 +9072,7 @@ bool auto_libEFA54406_gf_BlockContext_TriggerFunc (bool testConds, bool runActio
     }
     else {
         libEFA54406_gv_is_blocking = false;
+        libEFA54406_gv_entered_combat = false;
         TriggerEnable(libEFA54406_gt_NydusWormSpawnsCloseBy, true);
         libEFA54406_gf_ShowAbilities(true);
         if ((libEFA54406_gv_command_mode_is_enabled == false)) {
@@ -9154,10 +9146,8 @@ bool auto_libEFA54406_gf_UnblockCommands_TriggerFunc (bool testConds, bool runAc
         Wait(0.01, c_timeGame);
     }
     libEFA54406_gv_bankwriteallowed = false;
-    BankLoad("NeuroIntegration", 1);
-    BankWait(BankLastCreated());
-    BankValueSetFromFlag(BankLastCreated(), "game_state", "is_blocking", false);
-    BankSave(BankLastCreated());
+    BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "game_state", "is_blocking", false);
+    BankSave(libEFA54406_gv_neuroIntegration);
     libEFA54406_gv_bankwriteallowed = true;
     if ((lp_clear_queue == true)) {
         TriggerExecute(libEFA54406_gt_ClearQueue, true, false);
@@ -9461,7 +9451,7 @@ bool libEFA54406_gt_LoadAbilityBank_Func (bool testConds, bool runActions) {
 
     BankLoad("NeuroIntegrationAbilities", 1);
     libEFA54406_gv_abilities_bank = BankLastCreated();
-    Wait(0.4, c_timeReal);
+    Wait(0.2, c_timeReal);
     if ((BankSectionExists(libEFA54406_gv_abilities_bank, "game_state_campaign") == true) && (BankKeyExists(libEFA54406_gv_abilities_bank, "game_state_campaign", "auto_mode") == true) && (BankKeyExists(libEFA54406_gv_abilities_bank, "game_state_campaign", "command_mode") == true)) {
         if ((BankValueGetAsFlag(libEFA54406_gv_abilities_bank, "game_state_campaign", "auto_mode") == true)) {
             if ((libEFA54406_gv_is_intermission == false)) {
@@ -9498,23 +9488,17 @@ void libEFA54406_gt_LoadAbilityBank_Init () {
 //--------------------------------------------------------------------------------------------------
 bool libEFA54406_gt_CreateAbilityBank_Func (bool testConds, bool runActions) {
     // Automatic Variable Declarations
-    const int auto6FB21B14_n = 10;
-    int auto6FB21B14_i;
-
     // Actions
     if (!runActions) {
         return true;
     }
 
     Wait(2.0, c_timeReal);
-    if ((libEFA54406_gv_is_first_mission == false) && (libEFA54406_gv_is_intermission == false) && (BankExists("NeuroIntegrationAbilities", 1) == false) && (BankSectionExists(libEFA54406_gv_abilities_bank, "mission_choices") == false)) {
-        for (auto6FB21B14_i = 1; auto6FB21B14_i <= auto6FB21B14_n; auto6FB21B14_i += 1) {
-            UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringExternal("Param/Value/lib_EFA54406_4E42F314"));
-            Wait(5.0, c_timeReal);
-        }
+    if ((libEFA54406_gv_is_first_mission == false) && (libEFA54406_gv_is_intermission == false) && (BankSectionExists(libEFA54406_gv_abilities_bank, "mission_choices") == false)) {
+        UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringExternal("Param/Value/lib_EFA54406_4E42F314"));
     }
 
-    if ((libEFA54406_gv_is_first_mission == true) && (BankSectionExists(libEFA54406_gv_abilities_bank, "mission_choices") == false)) {
+    if ((BankSectionExists(libEFA54406_gv_abilities_bank, "mission_choices") == false)) {
         BankValueSetFromString(libEFA54406_gv_abilities_bank, "mission_choices", "traynor01", "none");
         BankValueSetFromString(libEFA54406_gv_abilities_bank, "mission_choices", "traynor02", "none");
         BankValueSetFromString(libEFA54406_gv_abilities_bank, "mission_choices", "traynor03", "none");
@@ -14573,91 +14557,6 @@ void libEFA54406_gt_VictoryAchieved_Init () {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Trigger: Player Victory Play Again
-//--------------------------------------------------------------------------------------------------
-bool libEFA54406_gt_PlayerVictoryPlayAgain_Func (bool testConds, bool runActions) {
-    // Variable Declarations
-    bool lv_simulation;
-
-    // Automatic Variable Declarations
-    int autoC9E6B4E9_val;
-
-    // Variable Initialization
-    lv_simulation = true;
-
-    // Actions
-    if (!runActions) {
-        return true;
-    }
-
-    UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeVictoryPanel, false);
-    autoC9E6B4E9_val = EventVictoryPanelDifficultySelected();
-    if (autoC9E6B4E9_val == 4) {
-        libEFA54406_gf_create_context("player_action", "Player chose to replay the mission on Brutal difficulty", true);
-        TriggerDebugOutput(1, (StringExternal("Param/Value/lib_EFA54406_07EADF30") + StringExternal("Param/Value/lib_EFA54406_DCD42E87")), false);
-    }
-    else if (autoC9E6B4E9_val == 3) {
-        libEFA54406_gf_create_context("player_action", "Player chose to replay the mission on Hard difficulty", true);
-        TriggerDebugOutput(1, (StringExternal("Param/Value/lib_EFA54406_87B5E461") + StringExternal("Param/Value/lib_EFA54406_6028E76B")), false);
-    }
-    else if (autoC9E6B4E9_val == 2) {
-        libEFA54406_gf_create_context("player_action", "Player chose to replay the mission on Normal difficulty", true);
-        TriggerDebugOutput(1, (StringExternal("Param/Value/lib_EFA54406_2A2F68A6") + StringExternal("Param/Value/lib_EFA54406_9A6CF506")), false);
-    }
-    else if (autoC9E6B4E9_val == 1) {
-        libEFA54406_gf_create_context("player_action", "Player chose to replay the mission on Casual difficulty", true);
-        TriggerDebugOutput(1, (StringExternal("Param/Value/lib_EFA54406_06F37814") + StringExternal("Param/Value/lib_EFA54406_4537635B")), false);
-    }
-    else {
-        TriggerDebugOutput(1, (StringExternal("Param/Value/lib_EFA54406_E675F2F5") + StringExternal("Param/Value/lib_EFA54406_48AB6FAD")), false);
-    }
-    if ((libCamp_gv_tSX_IsSimulation == true)) {
-        lv_simulation = true;
-    }
-    else {
-        lv_simulation = false;
-    }
-    libCamp_gf_PrepareForMission(libCamp_gv_tS_CurrentMap, lv_simulation, true, EventVictoryPanelDifficultySelected());
-    Wait(1.0, c_timeReal);
-    GameOver(1, c_gameOverVictory, false, false);
-    return true;
-}
-
-//--------------------------------------------------------------------------------------------------
-void libEFA54406_gt_PlayerVictoryPlayAgain_Init () {
-    libEFA54406_gt_PlayerVictoryPlayAgain = TriggerCreate("libEFA54406_gt_PlayerVictoryPlayAgain_Func");
-    TriggerAddEventVictoryPanelPlayMissionAgain(libEFA54406_gt_PlayerVictoryPlayAgain, c_playerAny);
-}
-
-//--------------------------------------------------------------------------------------------------
-// Trigger: Player Victory Continue
-//--------------------------------------------------------------------------------------------------
-bool libEFA54406_gt_PlayerVictoryContinue_Func (bool testConds, bool runActions) {
-    // Automatic Variable Declarations
-    // Actions
-    if (!runActions) {
-        return true;
-    }
-
-    UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeVictoryPanel, false);
-    libEFA54406_gf_create_context("player_action", "Player chose to close the Victory screen and continue", true);
-    Wait(1.0, c_timeReal);
-    if ((libCamp_gv_tS_CurrentMap != libCamp_ge_MapID_MapTValerian03)) {
-        GameOver(1, c_gameOverVictory, false, false);
-        return true;
-    }
-
-    libCamp_gf_TS_CampaignVictory();
-    return true;
-}
-
-//--------------------------------------------------------------------------------------------------
-void libEFA54406_gt_PlayerVictoryContinue_Init () {
-    libEFA54406_gt_PlayerVictoryContinue = TriggerCreate("libEFA54406_gt_PlayerVictoryContinue_Func");
-    TriggerAddEventVictoryPanelExit(libEFA54406_gt_PlayerVictoryContinue, c_playerAny);
-}
-
-//--------------------------------------------------------------------------------------------------
 // Trigger: Current resources
 //--------------------------------------------------------------------------------------------------
 bool libEFA54406_gt_Currentresources_Func (bool testConds, bool runActions) {
@@ -14998,6 +14897,24 @@ bool libEFA54406_gt_NeuroCanProduceUnits_Func (bool testConds, bool runActions) 
     string lv_action_description;
 
     // Automatic Variable Declarations
+    unitgroup auto99CF4F77_g;
+    int auto99CF4F77_u;
+    unitgroup auto23C05872_g;
+    int auto23C05872_u;
+    unitgroup autoFB85BCCC_g;
+    int autoFB85BCCC_u;
+    unitgroup autoA2008913_g;
+    int autoA2008913_u;
+    unitgroup autoA9240584_g;
+    int autoA9240584_u;
+    unitgroup auto22772BCB_g;
+    int auto22772BCB_u;
+    unitgroup auto01956F58_g;
+    int auto01956F58_u;
+    unitgroup autoE61A5932_g;
+    int autoE61A5932_u;
+    unitgroup autoA64E6311_g;
+    int autoA64E6311_u;
     unitgroup autoC37FFA8B_g;
     int autoC37FFA8B_u;
     unitgroup auto8E146AD7_g;
@@ -15018,24 +14935,6 @@ bool libEFA54406_gt_NeuroCanProduceUnits_Func (bool testConds, bool runActions) 
     int autoD2BF2F1A_u;
     unitgroup auto61BF3654_g;
     int auto61BF3654_u;
-    unitgroup auto99CF4F77_g;
-    int auto99CF4F77_u;
-    unitgroup auto23C05872_g;
-    int auto23C05872_u;
-    unitgroup autoFB85BCCC_g;
-    int autoFB85BCCC_u;
-    unitgroup autoA2008913_g;
-    int autoA2008913_u;
-    unitgroup autoA9240584_g;
-    int autoA9240584_u;
-    unitgroup auto22772BCB_g;
-    int auto22772BCB_u;
-    unitgroup auto01956F58_g;
-    int auto01956F58_u;
-    unitgroup autoE61A5932_g;
-    int autoE61A5932_u;
-    unitgroup autoA64E6311_g;
-    int autoA64E6311_u;
 
     // Variable Initialization
     lv_player_units = UnitGroupEmpty();
@@ -15052,192 +14951,217 @@ bool libEFA54406_gt_NeuroCanProduceUnits_Func (bool testConds, bool runActions) 
     }
 
     lv_player_units = UnitGroup(null, 1, RegionPlayableMap(), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
-    if ((libEFA54406_gv_is_protoss == false)) {
-        lv_lookingat_group = UnitGroupFilter("CommandCenter", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
-        auto99CF4F77_g = lv_lookingat_group;
-        auto99CF4F77_u = UnitGroupCount(auto99CF4F77_g, c_unitCountAll);
-        for (;; auto99CF4F77_u -= 1) {
-            lv_unit = UnitGroupUnitFromEnd(auto99CF4F77_g, auto99CF4F77_u);
-            if (lv_unit == null) { break; }
-            lv_command_center_exists = true;
-        }
-        lv_lookingat_group = UnitGroupFilter("OrbitalCommand", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
-        auto23C05872_g = lv_lookingat_group;
-        auto23C05872_u = UnitGroupCount(auto23C05872_g, c_unitCountAll);
-        for (;; auto23C05872_u -= 1) {
-            lv_unit = UnitGroupUnitFromEnd(auto23C05872_g, auto23C05872_u);
-            if (lv_unit == null) { break; }
-            lv_command_center_exists = true;
-        }
-        lv_lookingat_group = UnitGroupFilter("PlanetaryFortress", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
-        autoFB85BCCC_g = lv_lookingat_group;
-        autoFB85BCCC_u = UnitGroupCount(autoFB85BCCC_g, c_unitCountAll);
-        for (;; autoFB85BCCC_u -= 1) {
-            lv_unit = UnitGroupUnitFromEnd(autoFB85BCCC_g, autoFB85BCCC_u);
-            if (lv_unit == null) { break; }
-            lv_command_center_exists = true;
-        }
-        lv_lookingat_group = UnitGroupFilter("Barracks", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
-        autoA2008913_g = lv_lookingat_group;
-        autoA2008913_u = UnitGroupCount(autoA2008913_g, c_unitCountAll);
-        for (;; autoA2008913_u -= 1) {
-            lv_unit = UnitGroupUnitFromEnd(autoA2008913_g, autoA2008913_u);
-            if (lv_unit == null) { break; }
-            if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 0)) == true)) {
-                if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("BarracksTrain", 0), c_cmdStateDisabled) == true)) {
-                    continue;
-                }
-
-            }
-
-            lv_barracks_exists = true;
-            if (((UnitGetType(UnitAddOnChild(lv_unit, 0)) == "BarracksTechLab") || (UnitGetType(UnitAddOnChild(lv_unit, 0)) == "BarracksTechReactor"))) {
-                lv_barracks_with_tech_lab_exists = true;
-            }
-
-        }
-        lv_lookingat_group = UnitGroupFilter("GhostAcademy", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
-        autoA9240584_g = lv_lookingat_group;
-        autoA9240584_u = UnitGroupCount(autoA9240584_g, c_unitCountAll);
-        for (;; autoA9240584_u -= 1) {
-            lv_unit = UnitGroupUnitFromEnd(autoA9240584_g, autoA9240584_u);
-            if (lv_unit == null) { break; }
-            lv_academy_exists = true;
-            if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 2)) == true)) {
-                if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("ArmSiloWithNuke", 0), c_cmdStateDisabled) == true)) {
-                }
-                else {
-                    lv_unarmed_academy_exists = true;
-                }
-            }
-            else {
-                if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("SpectreNukeSiloArmMagazine", 1), c_cmdStateDisabled) == true)) {
-                }
-                else {
-                    lv_unarmed_academy_exists = true;
-                }
-            }
-        }
-        lv_lookingat_group = UnitGroupFilter("Factory", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
-        auto22772BCB_g = lv_lookingat_group;
-        auto22772BCB_u = UnitGroupCount(auto22772BCB_g, c_unitCountAll);
-        for (;; auto22772BCB_u -= 1) {
-            lv_unit = UnitGroupUnitFromEnd(auto22772BCB_g, auto22772BCB_u);
-            if (lv_unit == null) { break; }
-            if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 5)) == true)) {
-                if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("FactoryTrain", 5), c_cmdStateDisabled) == true)) {
-                    continue;
-                }
-
-            }
-
-            if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 8)) == true)) {
-                if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("FactoryTrain", 8), c_cmdStateDisabled) == true)) {
-                    continue;
-                }
-
-            }
-
-            lv_factory_exists = true;
-            if (((UnitGetType(UnitAddOnChild(lv_unit, 0)) == "FactoryTechLab") || (UnitGetType(UnitAddOnChild(lv_unit, 0)) == "FactoryTechReactor"))) {
-                lv_factory_with_tech_lab_exists = true;
-            }
-
-        }
-        lv_lookingat_group = UnitGroupFilter("Armory", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
-        auto01956F58_g = lv_lookingat_group;
-        auto01956F58_u = UnitGroupCount(auto01956F58_g, c_unitCountAll);
-        for (;; auto01956F58_u -= 1) {
-            lv_unit = UnitGroupUnitFromEnd(auto01956F58_g, auto01956F58_u);
-            if (lv_unit == null) { break; }
-            lv_armory_exists = true;
-        }
-        lv_lookingat_group = UnitGroupFilter("Starport", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
-        autoE61A5932_g = lv_lookingat_group;
-        autoE61A5932_u = UnitGroupCount(autoE61A5932_g, c_unitCountAll);
-        for (;; autoE61A5932_u -= 1) {
-            lv_unit = UnitGroupUnitFromEnd(autoE61A5932_g, autoE61A5932_u);
-            if (lv_unit == null) { break; }
-            if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 4)) == true)) {
-                if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("StarportTrain", 4), c_cmdStateDisabled) == true)) {
-                    continue;
-                }
-
-            }
-
-            if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 0)) == true)) {
-                if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("StarportTrain", 0), c_cmdStateDisabled) == true)) {
-                    continue;
-                }
-
-            }
-
-            lv_starport_exists = true;
-            if (((UnitGetType(UnitAddOnChild(lv_unit, 0)) == "StarportTechLab") || (UnitGetType(UnitAddOnChild(lv_unit, 0)) == "StarportTechReactor"))) {
-                lv_starport_with_tech_lab_exists = true;
-            }
-
-        }
-        lv_lookingat_group = UnitGroupFilter("FusionCore", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
-        autoA64E6311_g = lv_lookingat_group;
-        autoA64E6311_u = UnitGroupCount(autoA64E6311_g, c_unitCountAll);
-        for (;; autoA64E6311_u -= 1) {
-            lv_unit = UnitGroupUnitFromEnd(autoA64E6311_g, autoA64E6311_u);
-            if (lv_unit == null) { break; }
-            lv_fusion_core_exists = true;
-        }
-        if ((libCamp_gf_StoryResearchStateCheck(libCamp_ge_StoryResearchID_ResearchP51TechReactor, libCamp_ge_StoryResearchState_ResearchStatePurchased) == true)) {
-            lv_tech_lab_reactor = "Techreactor";
-        }
-        else {
-            lv_tech_lab_reactor = "Tech Lab";
-        }
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("CommandCenterTrain", 0)) == true)) {
-            if ((lv_command_center_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "SCV";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", SCV");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "SCV";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", SCV");
-                }
-            }
-        }
-
-        if ((lv_allowed_blocked_units_part == "")) {
-        }
-        else {
-            lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Command Center; ");
-            lv_allowed_blocked_units_part = "";
-        }
+    lv_lookingat_group = UnitGroupFilter("CommandCenter", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    auto99CF4F77_g = lv_lookingat_group;
+    auto99CF4F77_u = UnitGroupCount(auto99CF4F77_g, c_unitCountAll);
+    for (;; auto99CF4F77_u -= 1) {
+        lv_unit = UnitGroupUnitFromEnd(auto99CF4F77_g, auto99CF4F77_u);
+        if (lv_unit == null) { break; }
+        lv_command_center_exists = true;
+    }
+    lv_lookingat_group = UnitGroupFilter("OrbitalCommand", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    auto23C05872_g = lv_lookingat_group;
+    auto23C05872_u = UnitGroupCount(auto23C05872_g, c_unitCountAll);
+    for (;; auto23C05872_u -= 1) {
+        lv_unit = UnitGroupUnitFromEnd(auto23C05872_g, auto23C05872_u);
+        if (lv_unit == null) { break; }
+        lv_command_center_exists = true;
+    }
+    lv_lookingat_group = UnitGroupFilter("PlanetaryFortress", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    autoFB85BCCC_g = lv_lookingat_group;
+    autoFB85BCCC_u = UnitGroupCount(autoFB85BCCC_g, c_unitCountAll);
+    for (;; autoFB85BCCC_u -= 1) {
+        lv_unit = UnitGroupUnitFromEnd(autoFB85BCCC_g, autoFB85BCCC_u);
+        if (lv_unit == null) { break; }
+        lv_command_center_exists = true;
+    }
+    lv_lookingat_group = UnitGroupFilter("Barracks", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    autoA2008913_g = lv_lookingat_group;
+    autoA2008913_u = UnitGroupCount(autoA2008913_g, c_unitCountAll);
+    for (;; autoA2008913_u -= 1) {
+        lv_unit = UnitGroupUnitFromEnd(autoA2008913_g, autoA2008913_u);
+        if (lv_unit == null) { break; }
         if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 0)) == true)) {
-            if ((lv_barracks_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Marine";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Marine");
-                }
+            if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("BarracksTrain", 0), c_cmdStateDisabled) == true)) {
+                continue;
             }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Marine";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Marine");
-                }
-            }
+
         }
 
-        if ((libCamp_gf_StoryTechStateCheck(libCamp_ge_StoryTech_StoryTechMedicStabilizerMedPacks, libCamp_ge_StoryTechStates_TechPurchased) == true)) {
-            if ((lv_barracks_exists == true)) {
+        lv_barracks_exists = true;
+        if (((UnitGetType(UnitAddOnChild(lv_unit, 0)) == "BarracksTechLab") || (UnitGetType(UnitAddOnChild(lv_unit, 0)) == "BarracksTechReactor"))) {
+            lv_barracks_with_tech_lab_exists = true;
+        }
+
+    }
+    lv_lookingat_group = UnitGroupFilter("GhostAcademy", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    autoA9240584_g = lv_lookingat_group;
+    autoA9240584_u = UnitGroupCount(autoA9240584_g, c_unitCountAll);
+    for (;; autoA9240584_u -= 1) {
+        lv_unit = UnitGroupUnitFromEnd(autoA9240584_g, autoA9240584_u);
+        if (lv_unit == null) { break; }
+        lv_academy_exists = true;
+        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 2)) == true)) {
+            if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("ArmSiloWithNuke", 0), c_cmdStateDisabled) == true)) {
+            }
+            else {
+                lv_unarmed_academy_exists = true;
+            }
+        }
+        else {
+            if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("SpectreNukeSiloArmMagazine", 1), c_cmdStateDisabled) == true)) {
+            }
+            else {
+                lv_unarmed_academy_exists = true;
+            }
+        }
+    }
+    lv_lookingat_group = UnitGroupFilter("Factory", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    auto22772BCB_g = lv_lookingat_group;
+    auto22772BCB_u = UnitGroupCount(auto22772BCB_g, c_unitCountAll);
+    for (;; auto22772BCB_u -= 1) {
+        lv_unit = UnitGroupUnitFromEnd(auto22772BCB_g, auto22772BCB_u);
+        if (lv_unit == null) { break; }
+        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 5)) == true)) {
+            if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("FactoryTrain", 5), c_cmdStateDisabled) == true)) {
+                continue;
+            }
+
+        }
+
+        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 8)) == true)) {
+            if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("FactoryTrain", 8), c_cmdStateDisabled) == true)) {
+                continue;
+            }
+
+        }
+
+        lv_factory_exists = true;
+        if (((UnitGetType(UnitAddOnChild(lv_unit, 0)) == "FactoryTechLab") || (UnitGetType(UnitAddOnChild(lv_unit, 0)) == "FactoryTechReactor"))) {
+            lv_factory_with_tech_lab_exists = true;
+        }
+
+    }
+    lv_lookingat_group = UnitGroupFilter("Armory", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    auto01956F58_g = lv_lookingat_group;
+    auto01956F58_u = UnitGroupCount(auto01956F58_g, c_unitCountAll);
+    for (;; auto01956F58_u -= 1) {
+        lv_unit = UnitGroupUnitFromEnd(auto01956F58_g, auto01956F58_u);
+        if (lv_unit == null) { break; }
+        lv_armory_exists = true;
+    }
+    lv_lookingat_group = UnitGroupFilter("Starport", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    autoE61A5932_g = lv_lookingat_group;
+    autoE61A5932_u = UnitGroupCount(autoE61A5932_g, c_unitCountAll);
+    for (;; autoE61A5932_u -= 1) {
+        lv_unit = UnitGroupUnitFromEnd(autoE61A5932_g, autoE61A5932_u);
+        if (lv_unit == null) { break; }
+        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 4)) == true)) {
+            if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("StarportTrain", 4), c_cmdStateDisabled) == true)) {
+                continue;
+            }
+
+        }
+
+        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 0)) == true)) {
+            if ((UnitCheckAbilCmdState(lv_unit, AbilityCommand("StarportTrain", 0), c_cmdStateDisabled) == true)) {
+                continue;
+            }
+
+        }
+
+        lv_starport_exists = true;
+        if (((UnitGetType(UnitAddOnChild(lv_unit, 0)) == "StarportTechLab") || (UnitGetType(UnitAddOnChild(lv_unit, 0)) == "StarportTechReactor"))) {
+            lv_starport_with_tech_lab_exists = true;
+        }
+
+    }
+    lv_lookingat_group = UnitGroupFilter("FusionCore", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    autoA64E6311_g = lv_lookingat_group;
+    autoA64E6311_u = UnitGroupCount(autoA64E6311_g, c_unitCountAll);
+    for (;; autoA64E6311_u -= 1) {
+        lv_unit = UnitGroupUnitFromEnd(autoA64E6311_g, autoA64E6311_u);
+        if (lv_unit == null) { break; }
+        lv_fusion_core_exists = true;
+    }
+    if ((libCamp_gf_StoryResearchStateCheck(libCamp_ge_StoryResearchID_ResearchP51TechReactor, libCamp_ge_StoryResearchState_ResearchStatePurchased) == true)) {
+        lv_tech_lab_reactor = "Techreactor";
+    }
+    else {
+        lv_tech_lab_reactor = "Tech Lab";
+    }
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("CommandCenterTrain", 0)) == true)) {
+        if ((lv_command_center_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "SCV";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", SCV");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "SCV";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", SCV");
+            }
+        }
+    }
+
+    if ((lv_allowed_blocked_units_part == "")) {
+    }
+    else {
+        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Command Center; ");
+        lv_allowed_blocked_units_part = "";
+    }
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 0)) == true)) {
+        if ((lv_barracks_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Marine";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Marine");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Marine";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Marine");
+            }
+        }
+    }
+
+    if ((libCamp_gf_StoryTechStateCheck(libCamp_ge_StoryTech_StoryTechMedicStabilizerMedPacks, libCamp_ge_StoryTechStates_TechPurchased) == true)) {
+        if ((lv_barracks_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Medic";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Medic");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Medic";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Medic");
+            }
+        }
+    }
+
+    if ((lv_allowed_blocked_units_part == "")) {
+    }
+    else {
+        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks; ");
+        lv_allowed_blocked_units_part = "";
+    }
+    if ((libCamp_gf_StoryTechStateCheck(libCamp_ge_StoryTech_StoryTechMedicStabilizerMedPacks, libCamp_ge_StoryTechStates_TechPurchased) == false)) {
+        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 4)) == true)) {
+            if ((lv_barracks_with_tech_lab_exists == true)) {
                 if ((lv_producable_units == "")) {
                     lv_producable_units = "Medic";
                 }
@@ -15255,620 +15179,569 @@ bool libEFA54406_gt_NeuroCanProduceUnits_Func (bool testConds, bool runActions) 
             }
         }
 
-        if ((lv_allowed_blocked_units_part == "")) {
-        }
-        else {
-            lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks; ");
-            lv_allowed_blocked_units_part = "";
-        }
-        if ((libCamp_gf_StoryTechStateCheck(libCamp_ge_StoryTech_StoryTechMedicStabilizerMedPacks, libCamp_ge_StoryTechStates_TechPurchased) == false)) {
-            if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 4)) == true)) {
-                if ((lv_barracks_with_tech_lab_exists == true)) {
-                    if ((lv_producable_units == "")) {
-                        lv_producable_units = "Medic";
-                    }
-                    else {
-                        lv_producable_units = (lv_producable_units + ", Medic");
-                    }
-                }
-                else {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                        lv_allowed_blocked_units_part = "Medic";
-                    }
-                    else {
-                        lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Medic");
-                    }
-                }
-            }
+    }
 
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 3)) == true)) {
-            if ((lv_barracks_with_tech_lab_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Marauder";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Marauder");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Marauder";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Marauder");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 5)) == true)) {
-            if ((lv_barracks_with_tech_lab_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Firebat";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Firebat");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Firebat";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Firebat");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 1)) == true)) {
-            if ((lv_barracks_with_tech_lab_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Reaper";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Reaper");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Reaper";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Reaper");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 2)) == true)) {
-            if ((lv_barracks_with_tech_lab_exists == true)) {
-                if ((lv_academy_exists == true)) {
-                    if ((lv_producable_units == "")) {
-                        lv_producable_units = "Ghost";
-                    }
-                    else {
-                        lv_producable_units = (lv_producable_units + ", Ghost");
-                    }
-                }
-                else {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks with " + lv_tech_lab_reactor + "; ");
-                        lv_allowed_blocked_units_part = "";
-                    }
-                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Ghost needs a Shadow Ops; ");
-                }
-            }
-            else {
-                if ((lv_academy_exists == true)) {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                        lv_allowed_blocked_units_part = "Ghost";
-                    }
-                    else {
-                        lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Ghost");
-                    }
-                }
-                else {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks with " + lv_tech_lab_reactor + "; ");
-                        lv_allowed_blocked_units_part = "";
-                    }
-                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Ghost needs a Barracks with " + lv_tech_lab_reactor + " and Shadow Ops; ");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 6)) == true)) {
-            if ((lv_barracks_with_tech_lab_exists == true)) {
-                if ((lv_academy_exists == true)) {
-                    if ((lv_producable_units == "")) {
-                        lv_producable_units = "Spectre";
-                    }
-                    else {
-                        lv_producable_units = (lv_producable_units + ", Spectre");
-                    }
-                }
-                else {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks with " + lv_tech_lab_reactor + "; ");
-                        lv_allowed_blocked_units_part = "";
-                    }
-                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Spectre needs a Shadow Ops; ");
-                }
-            }
-            else {
-                if ((lv_academy_exists == true)) {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                        lv_allowed_blocked_units_part = "Spectre";
-                    }
-                    else {
-                        lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Spectre");
-                    }
-                }
-                else {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks with " + lv_tech_lab_reactor + "; ");
-                        lv_allowed_blocked_units_part = "";
-                    }
-                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Spectre needs a Barracks with " + lv_tech_lab_reactor + " and Shadow Ops; ");
-                }
-            }
-        }
-
-        if ((lv_allowed_blocked_units_part == "")) {
-        }
-        else {
-            lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks with " + lv_tech_lab_reactor + "; ");
-            lv_allowed_blocked_units_part = "";
-        }
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 5)) == true)) {
-            if ((lv_factory_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Hellion";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Hellion");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Hellion";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Hellion");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 8)) == true)) {
-            if ((lv_factory_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Vulture";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Vulture");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Vulture";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Vulture");
-                }
-            }
-        }
-
-        if ((lv_allowed_blocked_units_part == "")) {
-        }
-        else {
-            lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Factory; ");
-            lv_allowed_blocked_units_part = "";
-        }
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 6)) == true)) {
-            if ((lv_factory_with_tech_lab_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Goliath";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Goliath");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Goliath";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Goliath");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 7)) == true)) {
-            if ((lv_factory_with_tech_lab_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Diamondback";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Diamondback");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Diamondback";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Diamondback");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 1)) == true)) {
-            if ((lv_factory_with_tech_lab_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Siege Tank";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Siege Tank");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Siege Tank";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Siege Tank");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 9)) == true)) {
-            if ((lv_factory_with_tech_lab_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Predator";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Predator");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Predator";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Predator");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 4)) == true)) {
-            if ((lv_factory_with_tech_lab_exists == true)) {
-                if ((lv_armory_exists == true)) {
-                    if ((lv_producable_units == "")) {
-                        lv_producable_units = "Thor";
-                    }
-                    else {
-                        lv_producable_units = (lv_producable_units + ", Thor");
-                    }
-                }
-                else {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Factory with " + lv_tech_lab_reactor + "; ");
-                        lv_allowed_blocked_units_part = "";
-                    }
-                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Thor needs an Armory; ");
-                }
-            }
-            else {
-                if ((lv_armory_exists == true)) {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                        lv_allowed_blocked_units_part = "Thor";
-                    }
-                    else {
-                        lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Thor");
-                    }
-                }
-                else {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Factory with " + lv_tech_lab_reactor + "; ");
-                        lv_allowed_blocked_units_part = "";
-                    }
-                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Thor needs a Factory with " + lv_tech_lab_reactor + " and an Armory; ");
-                }
-            }
-        }
-
-        if ((lv_allowed_blocked_units_part == "")) {
-        }
-        else {
-            lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Factory with " + lv_tech_lab_reactor + "; ");
-            lv_allowed_blocked_units_part = "";
-        }
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 4)) == true)) {
-            if ((lv_starport_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Viking";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Viking");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Viking";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Viking");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 0)) == true)) {
-            if ((lv_starport_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Medivac";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Medivac");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Medivac";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Medivac");
-                }
-            }
-        }
-
-        if ((lv_allowed_blocked_units_part == "")) {
-        }
-        else {
-            lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport; ");
-            lv_allowed_blocked_units_part = "";
-        }
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 7)) == true)) {
-            if ((lv_starport_with_tech_lab_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Wraith";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Wraith");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Wraith";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Wraith");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 1)) == true)) {
-            if ((lv_starport_with_tech_lab_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Banshee";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Banshee");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Banshee";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Banshee");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 2)) == true)) {
-            if ((lv_starport_with_tech_lab_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Raven";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Raven");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Raven";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Raven");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 6)) == true)) {
-            if ((lv_starport_with_tech_lab_exists == true)) {
-                if ((lv_producable_units == "")) {
-                    lv_producable_units = "Science Vessel";
-                }
-                else {
-                    lv_producable_units = (lv_producable_units + ", Science Vessel");
-                }
-            }
-            else {
-                if ((lv_allowed_blocked_units_part == "")) {
-                    lv_allowed_blocked_units_part = "Science Vessel";
-                }
-                else {
-                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Science Vessel");
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 3)) == true)) {
-            if ((lv_starport_with_tech_lab_exists == true)) {
-                if ((lv_fusion_core_exists == true)) {
-                    if ((lv_producable_units == "")) {
-                        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
-                            lv_producable_units = "Battlecruiser, Hercules";
-                        }
-                        else {
-                            lv_producable_units = "Battlecruiser";
-                        }
-                    }
-                    else {
-                        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
-                            lv_producable_units = (lv_producable_units + ", Battlecruiser, Hercules");
-                        }
-                        else {
-                            lv_producable_units = (lv_producable_units + ", Battlecruiser");
-                        }
-                    }
-                }
-                else {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport with " + lv_tech_lab_reactor + "; ");
-                        lv_allowed_blocked_units_part = "";
-                    }
-                    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Battlecruiser, Hercules needs a Fusion Core; ");
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Battlecruiser needs a Fusion Core; ");
-                    }
-                }
-            }
-            else {
-                if ((lv_fusion_core_exists == true)) {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
-                            lv_allowed_blocked_units_part = "Battlecruiser, Hercules";
-                        }
-                        else {
-                            lv_allowed_blocked_units_part = "Battlecruiser";
-                        }
-                    }
-                    else {
-                        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
-                            lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Battlecruiser, Hercules");
-                        }
-                        else {
-                            lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Battlecruiser");
-                        }
-                    }
-                }
-                else {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport with " + lv_tech_lab_reactor + "; ");
-                        lv_allowed_blocked_units_part = "";
-                    }
-                    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Battlecruiser, Hercules needs a Starport with " + lv_tech_lab_reactor + " and a Fusion Core; ");
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Battlecruiser needs a Starport with " + lv_tech_lab_reactor + " and a Fusion Core; ");
-                    }
-                }
-            }
-        }
-
-        if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true) && (TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 3)) == false)) {
-            if ((lv_starport_with_tech_lab_exists == true)) {
-                if ((lv_fusion_core_exists == true)) {
-                    if ((lv_producable_units == "")) {
-                        lv_producable_units = "Hercules";
-                    }
-                    else {
-                        lv_producable_units = (lv_producable_units + ", Hercules");
-                    }
-                }
-                else {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport with " + lv_tech_lab_reactor + "; ");
-                        lv_allowed_blocked_units_part = "";
-                    }
-                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Hercules needs a Fusion Core; ");
-                }
-            }
-            else {
-                if ((lv_fusion_core_exists == true)) {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                        lv_allowed_blocked_units_part = "Hercules";
-                    }
-                    else {
-                        lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Hercules");
-                    }
-                }
-                else {
-                    if ((lv_allowed_blocked_units_part == "")) {
-                    }
-                    else {
-                        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport with " + lv_tech_lab_reactor + "; ");
-                        lv_allowed_blocked_units_part = "";
-                    }
-                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Hercules needs a Starport with " + lv_tech_lab_reactor + " and a Fusion Core; ");
-                }
-            }
-        }
-
-        if ((lv_allowed_blocked_units_part == "")) {
-        }
-        else {
-            lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport with " + lv_tech_lab_reactor + "; ");
-            lv_allowed_blocked_units_part = "";
-        }
-        if ((lv_unarmed_academy_exists == true)) {
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 3)) == true)) {
+        if ((lv_barracks_with_tech_lab_exists == true)) {
             if ((lv_producable_units == "")) {
-                lv_producable_units = "Nuke";
+                lv_producable_units = "Marauder";
             }
             else {
-                lv_producable_units = (lv_producable_units + ", Nuke");
+                lv_producable_units = (lv_producable_units + ", Marauder");
             }
         }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Marauder";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Marauder");
+            }
+        }
+    }
 
-        lv_action_description = lv_producable_units;
-        lv_action_description = StringReplaceWord(lv_action_description, "SCV", "SCV (34M/0V|1S|12s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Marine", "Marine (34M/0V|1S|17s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Medic", "Medic (50M/34V|2S|17s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Marauder", "Marauder (67M/17V|2S|20s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Firebat", "Firebat (67M/17V|2S|20s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Reaper", "Reaper (34M/34V|1S|27s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Ghost", "Ghost (100M/100V|2S|30s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Spectre", "Spectre (100M/100V|2S|30s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Hellion", "Hellion (67M/0V|2S|20s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Vulture", "Vulture (50M/0V|2S|17s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Goliath", "Goliath (100M/34V|3S|27s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Diamondback", "Diamondback (100M/100V|4S|34s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Siege Tank", "Siege Tank (100M/84V|3S|30s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Predator", "Predator (67M/67V|3S|27s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Thor", "Thor (200M/134V|6S|40s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Viking", "Viking (100M/50V|2S|28s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Medivac", "Medivac (67M/67V|2S|28s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Wraith", "Wraith (100M/100V|2S|34s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Banshee", "Banshee (100M/67V|3S|40s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Raven", "Raven (67M/134V|2S|40s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Science Vessel", "Science Vessel (67M/134V|2S|40s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Battlecruiser", "Battlecruiser (267M/200V|6S|74s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Hercules", "Hercules (200M/134V|6S|47s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Nuke", "Nuke (67M/67V|0S|40s)", c_stringReplaceAll, c_stringCase);
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 5)) == true)) {
+        if ((lv_barracks_with_tech_lab_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Firebat";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Firebat");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Firebat";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Firebat");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 1)) == true)) {
+        if ((lv_barracks_with_tech_lab_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Reaper";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Reaper");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Reaper";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Reaper");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 2)) == true)) {
+        if ((lv_barracks_with_tech_lab_exists == true)) {
+            if ((lv_academy_exists == true)) {
+                if ((lv_producable_units == "")) {
+                    lv_producable_units = "Ghost";
+                }
+                else {
+                    lv_producable_units = (lv_producable_units + ", Ghost");
+                }
+            }
+            else {
+                if ((lv_allowed_blocked_units_part == "")) {
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks with " + lv_tech_lab_reactor + "; ");
+                    lv_allowed_blocked_units_part = "";
+                }
+                lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Ghost needs a Shadow Ops; ");
+            }
+        }
+        else {
+            if ((lv_academy_exists == true)) {
+                if ((lv_allowed_blocked_units_part == "")) {
+                    lv_allowed_blocked_units_part = "Ghost";
+                }
+                else {
+                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Ghost");
+                }
+            }
+            else {
+                if ((lv_allowed_blocked_units_part == "")) {
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks with " + lv_tech_lab_reactor + "; ");
+                    lv_allowed_blocked_units_part = "";
+                }
+                lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Ghost needs a Barracks with " + lv_tech_lab_reactor + " and Shadow Ops; ");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("BarracksTrain", 6)) == true)) {
+        if ((lv_barracks_with_tech_lab_exists == true)) {
+            if ((lv_academy_exists == true)) {
+                if ((lv_producable_units == "")) {
+                    lv_producable_units = "Spectre";
+                }
+                else {
+                    lv_producable_units = (lv_producable_units + ", Spectre");
+                }
+            }
+            else {
+                if ((lv_allowed_blocked_units_part == "")) {
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks with " + lv_tech_lab_reactor + "; ");
+                    lv_allowed_blocked_units_part = "";
+                }
+                lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Spectre needs a Shadow Ops; ");
+            }
+        }
+        else {
+            if ((lv_academy_exists == true)) {
+                if ((lv_allowed_blocked_units_part == "")) {
+                    lv_allowed_blocked_units_part = "Spectre";
+                }
+                else {
+                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Spectre");
+                }
+            }
+            else {
+                if ((lv_allowed_blocked_units_part == "")) {
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks with " + lv_tech_lab_reactor + "; ");
+                    lv_allowed_blocked_units_part = "";
+                }
+                lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Spectre needs a Barracks with " + lv_tech_lab_reactor + " and Shadow Ops; ");
+            }
+        }
+    }
+
+    if ((lv_allowed_blocked_units_part == "")) {
     }
     else {
+        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Barracks with " + lv_tech_lab_reactor + "; ");
+        lv_allowed_blocked_units_part = "";
+    }
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 5)) == true)) {
+        if ((lv_factory_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Hellion";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Hellion");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Hellion";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Hellion");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 8)) == true)) {
+        if ((lv_factory_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Vulture";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Vulture");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Vulture";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Vulture");
+            }
+        }
+    }
+
+    if ((lv_allowed_blocked_units_part == "")) {
+    }
+    else {
+        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Factory; ");
+        lv_allowed_blocked_units_part = "";
+    }
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 6)) == true)) {
+        if ((lv_factory_with_tech_lab_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Goliath";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Goliath");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Goliath";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Goliath");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 7)) == true)) {
+        if ((lv_factory_with_tech_lab_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Diamondback";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Diamondback");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Diamondback";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Diamondback");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 1)) == true)) {
+        if ((lv_factory_with_tech_lab_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Siege Tank";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Siege Tank");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Siege Tank";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Siege Tank");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 9)) == true)) {
+        if ((lv_factory_with_tech_lab_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Predator";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Predator");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Predator";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Predator");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("FactoryTrain", 4)) == true)) {
+        if ((lv_factory_with_tech_lab_exists == true)) {
+            if ((lv_armory_exists == true)) {
+                if ((lv_producable_units == "")) {
+                    lv_producable_units = "Thor";
+                }
+                else {
+                    lv_producable_units = (lv_producable_units + ", Thor");
+                }
+            }
+            else {
+                if ((lv_allowed_blocked_units_part == "")) {
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Factory with " + lv_tech_lab_reactor + "; ");
+                    lv_allowed_blocked_units_part = "";
+                }
+                lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Thor needs an Armory; ");
+            }
+        }
+        else {
+            if ((lv_armory_exists == true)) {
+                if ((lv_allowed_blocked_units_part == "")) {
+                    lv_allowed_blocked_units_part = "Thor";
+                }
+                else {
+                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Thor");
+                }
+            }
+            else {
+                if ((lv_allowed_blocked_units_part == "")) {
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Factory with " + lv_tech_lab_reactor + "; ");
+                    lv_allowed_blocked_units_part = "";
+                }
+                lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Thor needs a Factory with " + lv_tech_lab_reactor + " and an Armory; ");
+            }
+        }
+    }
+
+    if ((lv_allowed_blocked_units_part == "")) {
+    }
+    else {
+        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Factory with " + lv_tech_lab_reactor + "; ");
+        lv_allowed_blocked_units_part = "";
+    }
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 4)) == true)) {
+        if ((lv_starport_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Viking";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Viking");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Viking";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Viking");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 0)) == true)) {
+        if ((lv_starport_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Medivac";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Medivac");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Medivac";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Medivac");
+            }
+        }
+    }
+
+    if ((lv_allowed_blocked_units_part == "")) {
+    }
+    else {
+        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport; ");
+        lv_allowed_blocked_units_part = "";
+    }
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 7)) == true)) {
+        if ((lv_starport_with_tech_lab_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Wraith";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Wraith");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Wraith";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Wraith");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 1)) == true)) {
+        if ((lv_starport_with_tech_lab_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Banshee";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Banshee");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Banshee";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Banshee");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 2)) == true)) {
+        if ((lv_starport_with_tech_lab_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Raven";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Raven");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Raven";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Raven");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 6)) == true)) {
+        if ((lv_starport_with_tech_lab_exists == true)) {
+            if ((lv_producable_units == "")) {
+                lv_producable_units = "Science Vessel";
+            }
+            else {
+                lv_producable_units = (lv_producable_units + ", Science Vessel");
+            }
+        }
+        else {
+            if ((lv_allowed_blocked_units_part == "")) {
+                lv_allowed_blocked_units_part = "Science Vessel";
+            }
+            else {
+                lv_allowed_blocked_units_part = (lv_allowed_blocked_units_part + ", Science Vessel");
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 3)) == true)) {
+        if ((lv_starport_with_tech_lab_exists == true)) {
+            if ((lv_fusion_core_exists == true)) {
+                if ((lv_producable_units == "")) {
+                    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
+                        lv_producable_units = "Battlecruiser, Hercules";
+                    }
+                    else {
+                        lv_producable_units = "Battlecruiser";
+                    }
+                }
+                else {
+                    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
+                        lv_producable_units = (lv_producable_units + ", Battlecruiser, Hercules");
+                    }
+                    else {
+                        lv_producable_units = (lv_producable_units + ", Battlecruiser");
+                    }
+                }
+            }
+            else {
+                if ((lv_allowed_blocked_units_part == "")) {
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport with " + lv_tech_lab_reactor + "; ");
+                    lv_allowed_blocked_units_part = "";
+                }
+                if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Battlecruiser, Hercules needs a Fusion Core; ");
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Battlecruiser needs a Fusion Core; ");
+                }
+            }
+        }
+        else {
+            if ((lv_fusion_core_exists == true)) {
+                if ((lv_allowed_blocked_units_part == "")) {
+                    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
+                        lv_allowed_blocked_units_part = "Battlecruiser, Hercules";
+                    }
+                    else {
+                        lv_allowed_blocked_units_part = "Battlecruiser";
+                    }
+                }
+                else {
+                    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
+                        lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Battlecruiser, Hercules");
+                    }
+                    else {
+                        lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Battlecruiser");
+                    }
+                }
+            }
+            else {
+                if ((lv_allowed_blocked_units_part == "")) {
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport with " + lv_tech_lab_reactor + "; ");
+                    lv_allowed_blocked_units_part = "";
+                }
+                if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true)) {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Battlecruiser, Hercules needs a Starport with " + lv_tech_lab_reactor + " and a Fusion Core; ");
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Battlecruiser needs a Starport with " + lv_tech_lab_reactor + " and a Fusion Core; ");
+                }
+            }
+        }
+    }
+
+    if ((TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 5)) == true) && (TechTreeAbilityIsAllowed(1, AbilityCommand("StarportTrain", 3)) == false)) {
+        if ((lv_starport_with_tech_lab_exists == true)) {
+            if ((lv_fusion_core_exists == true)) {
+                if ((lv_producable_units == "")) {
+                    lv_producable_units = "Hercules";
+                }
+                else {
+                    lv_producable_units = (lv_producable_units + ", Hercules");
+                }
+            }
+            else {
+                if ((lv_allowed_blocked_units_part == "")) {
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport with " + lv_tech_lab_reactor + "; ");
+                    lv_allowed_blocked_units_part = "";
+                }
+                lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Hercules needs a Fusion Core; ");
+            }
+        }
+        else {
+            if ((lv_fusion_core_exists == true)) {
+                if ((lv_allowed_blocked_units_part == "")) {
+                    lv_allowed_blocked_units_part = "Hercules";
+                }
+                else {
+                    lv_allowed_blocked_units_part = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + ", Hercules");
+                }
+            }
+            else {
+                if ((lv_allowed_blocked_units_part == "")) {
+                }
+                else {
+                    lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport with " + lv_tech_lab_reactor + "; ");
+                    lv_allowed_blocked_units_part = "";
+                }
+                lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " Hercules needs a Starport with " + lv_tech_lab_reactor + " and a Fusion Core; ");
+            }
+        }
+    }
+
+    if ((lv_allowed_blocked_units_part == "")) {
+    }
+    else {
+        lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Starport with " + lv_tech_lab_reactor + "; ");
+        lv_allowed_blocked_units_part = "";
+    }
+    if ((lv_unarmed_academy_exists == true)) {
+        if ((lv_producable_units == "")) {
+            lv_producable_units = "Nuke";
+        }
+        else {
+            lv_producable_units = (lv_producable_units + ", Nuke");
+        }
+    }
+
+    if ((libEFA54406_gv_is_protoss == true)) {
+        lv_allowed_blocked_units = "";
         lv_lookingat_group = UnitGroupFilter("Nexus", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
         autoC37FFA8B_g = lv_lookingat_group;
         autoC37FFA8B_u = UnitGroupCount(autoC37FFA8B_g, c_unitCountAll);
@@ -16268,19 +16141,44 @@ bool libEFA54406_gt_NeuroCanProduceUnits_Func (bool testConds, bool runActions) 
             lv_allowed_blocked_units = (lv_allowed_blocked_units + lv_allowed_blocked_units_part + " needs a Stargate; ");
             lv_allowed_blocked_units_part = "";
         }
-        lv_action_description = lv_producable_units;
-        lv_action_description = StringReplaceWord(lv_action_description, "Probe", "Probe (34M/0V|1S|12s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Zealot", "Zealot (67M/0V|2S|22s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Stalker", "Stalker (84M/34V|2S|28s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "High Templar", "High Templar (34M/100V|2S|37s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Dark Templar", "Dark Templar (84M/84V|2S|37s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Immortal", "Immortal (167M/67V|4S|27s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Observer", "Observer (34M/67V|1S|27s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Colossus", "Colossus (200M/134V|6S|50s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Phoenix", "Phoenix (100M/67V|2S|30s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Void Ray", "Void Ray (167M/100V|3S|40s)", c_stringReplaceAll, c_stringCase);
-        lv_action_description = StringReplaceWord(lv_action_description, "Carrier", "Carrier (234M/167V|6S|80s)", c_stringReplaceAll, c_stringCase);
     }
+
+    lv_action_description = lv_producable_units;
+    lv_action_description = StringReplaceWord(lv_action_description, "SCV", "SCV (34M/0V|1S|12s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Marine", "Marine (34M/0V|1S|17s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Medic", "Medic (50M/34V|2S|17s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Marauder", "Marauder (67M/17V|2S|20s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Firebat", "Firebat (67M/17V|2S|20s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Reaper", "Reaper (34M/34V|1S|27s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Ghost", "Ghost (100M/100V|2S|30s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Spectre", "Spectre (100M/100V|2S|30s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Hellion", "Hellion (67M/0V|2S|20s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Vulture", "Vulture (50M/0V|2S|17s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Goliath", "Goliath (100M/34V|3S|27s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Diamondback", "Diamondback (100M/100V|4S|34s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Siege Tank", "Siege Tank (100M/84V|3S|30s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Predator", "Predator (67M/67V|3S|27s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Thor", "Thor (200M/134V|6S|40s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Viking", "Viking (100M/50V|2S|28s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Medivac", "Medivac (67M/67V|2S|28s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Wraith", "Wraith (100M/100V|2S|34s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Banshee", "Banshee (100M/67V|3S|40s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Raven", "Raven (67M/134V|2S|40s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Science Vessel", "Science Vessel (67M/134V|2S|40s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Battlecruiser", "Battlecruiser (267M/200V|6S|74s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Hercules", "Hercules (200M/134V|6S|47s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Nuke", "Nuke (67M/67V|0S|40s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Probe", "Probe (34M/0V|1S|12s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Zealot", "Zealot (67M/0V|2S|22s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Stalker", "Stalker (84M/34V|2S|28s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "High Templar", "High Templar (34M/100V|2S|37s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Dark Templar", "Dark Templar (84M/84V|2S|37s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Immortal", "Immortal (167M/67V|4S|27s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Observer", "Observer (34M/67V|1S|27s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Colossus", "Colossus (200M/134V|6S|50s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Phoenix", "Phoenix (100M/67V|2S|30s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Void Ray", "Void Ray (167M/100V|3S|40s)", c_stringReplaceAll, c_stringCase);
+    lv_action_description = StringReplaceWord(lv_action_description, "Carrier", "Carrier (234M/167V|6S|80s)", c_stringReplaceAll, c_stringCase);
     if ((lv_producable_units == "") && (lv_allowed_blocked_units == "")) {
         libEFA54406_gf_create_action_1_arg("produce_unit", false, "", "string", -1);
         return true;
@@ -17044,7 +16942,11 @@ bool libEFA54406_gt_InitMap_Func (bool testConds, bool runActions) {
     TriggerExecute(libEFA54406_gt_CreateNeuroIntegrationbank, true, false);
     TriggerExecute(libEFA54406_gt_LoadAbilityBank, true, true);
     TriggerExecute(libEFA54406_gt_CreateAbilityBank, true, false);
-    Wait(1.0, c_timeReal);
+    Wait(0.9, c_timeReal);
+    while ((libEFA54406_gv_mode_loaded == false)) {
+        Wait(0.1, c_timeReal);
+    }
+    Wait(0.1, c_timeReal);
     TriggerSendEvent("execute_actions_global");
     return true;
 }
@@ -17072,14 +16974,14 @@ bool libEFA54406_gt_CreateNeuroIntegrationbank_Func (bool testConds, bool runAct
     BankSectionRemove(libEFA54406_gv_neuroIntegration, "possible_actions");
     BankSectionRemove(libEFA54406_gv_neuroIntegration, "do_action");
     BankSectionRemove(libEFA54406_gv_neuroIntegration, "force_action");
+    Wait(0.4, c_timeReal);
+    while ((libEFA54406_gv_mode_loaded == false)) {
+        Wait(0.1, c_timeReal);
+    }
     BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "game_state", "in_mission", true);
     BankValueSetFromInt(libEFA54406_gv_neuroIntegration, "game_state", "active", 0);
     BankSave(libEFA54406_gv_neuroIntegration);
     TriggerExecute(libEFA54406_gt_ClearQueue, true, false);
-    Wait(0.5, c_timeReal);
-    while ((libEFA54406_gv_mode_loaded == false)) {
-        Wait(0.1, c_timeReal);
-    }
     if ((libEFA54406_gv_is_intermission == false)) {
         TriggerEnable(libCamp_gt_TS_VSScreenContinue, false);
         TriggerEnable(libCamp_gt_TS_VSScreenPlayAgain, false);
@@ -17114,7 +17016,6 @@ bool libEFA54406_gt_DisableAchievementsCheats_Func (bool testConds, bool runActi
     }
 
     AchievementsDisable(1);
-    GameCheatAllow(c_gameCheatAny, false);
     UIClearMessages(PlayerGroupAll(), c_messageAreaAll);
     return true;
 }
@@ -17154,14 +17055,13 @@ bool libEFA54406_gt_CleanNeuroIntegrationbank_Func (bool testConds, bool runActi
         return true;
     }
 
-    BankLoad("NeuroIntegration", 1);
-    BankValueSetFromFlag(BankLastCreated(), "game_state", "in_mission", false);
-    BankSectionRemove(BankLastCreated(), "game_context");
-    BankSectionRemove(BankLastCreated(), "possible_actions");
-    BankSectionRemove(BankLastCreated(), "do_action");
-    BankSectionRemove(BankLastCreated(), "force_action");
-    BankSave(BankLastCreated());
-    BankRemove(BankLastCreated());
+    BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "game_state", "in_mission", false);
+    BankSectionRemove(libEFA54406_gv_neuroIntegration, "game_context");
+    BankSectionRemove(libEFA54406_gv_neuroIntegration, "possible_actions");
+    BankSectionRemove(libEFA54406_gv_neuroIntegration, "do_action");
+    BankSectionRemove(libEFA54406_gv_neuroIntegration, "force_action");
+    BankSave(libEFA54406_gv_neuroIntegration);
+    BankRemove(libEFA54406_gv_neuroIntegration);
     return true;
 }
 
@@ -17184,10 +17084,8 @@ bool libEFA54406_gt_BlockCommands_Func (bool testConds, bool runActions) {
         Wait(0.01, c_timeGame);
     }
     libEFA54406_gv_bankwriteallowed = false;
-    BankLoad("NeuroIntegration", 1);
-    BankWait(BankLastCreated());
-    BankValueSetFromFlag(BankLastCreated(), "game_state", "is_blocking", true);
-    BankSave(BankLastCreated());
+    BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "game_state", "is_blocking", true);
+    BankSave(libEFA54406_gv_neuroIntegration);
     libEFA54406_gv_bankwriteallowed = true;
     return true;
 }
@@ -17211,10 +17109,8 @@ bool libEFA54406_gt_ClearQueue_Func (bool testConds, bool runActions) {
         Wait(0.01, c_timeGame);
     }
     libEFA54406_gv_bankwriteallowed = false;
-    BankLoad("NeuroIntegration", 1);
-    BankWait(BankLastCreated());
-    BankValueSetFromFlag(BankLastCreated(), "game_state", "clear_queue", true);
-    BankSave(BankLastCreated());
+    BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "game_state", "clear_queue", true);
+    BankSave(libEFA54406_gv_neuroIntegration);
     libEFA54406_gv_bankwriteallowed = true;
     return true;
 }
@@ -17253,26 +17149,6 @@ void libEFA54406_gt_InitLoad_Init () {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Trigger: Save backup bank init
-//--------------------------------------------------------------------------------------------------
-bool libEFA54406_gt_Savebackupbankinit_Func (bool testConds, bool runActions) {
-    // Automatic Variable Declarations
-    // Actions
-    if (!runActions) {
-        return true;
-    }
-
-    TriggerSendEvent("save_backup_bank");
-    return true;
-}
-
-//--------------------------------------------------------------------------------------------------
-void libEFA54406_gt_Savebackupbankinit_Init () {
-    libEFA54406_gt_Savebackupbankinit = TriggerCreate("libEFA54406_gt_Savebackupbankinit_Func");
-    TriggerAddEventSaveGame(libEFA54406_gt_Savebackupbankinit);
-}
-
-//--------------------------------------------------------------------------------------------------
 // Trigger: Save backup bank
 //--------------------------------------------------------------------------------------------------
 bool libEFA54406_gt_Savebackupbank_Func (bool testConds, bool runActions) {
@@ -17289,7 +17165,7 @@ bool libEFA54406_gt_Savebackupbank_Func (bool testConds, bool runActions) {
 //--------------------------------------------------------------------------------------------------
 void libEFA54406_gt_Savebackupbank_Init () {
     libEFA54406_gt_Savebackupbank = TriggerCreate("libEFA54406_gt_Savebackupbank_Func");
-    TriggerAddEventGeneric(libEFA54406_gt_Savebackupbank, "save_backup_bank");
+    TriggerAddEventSaveGame(libEFA54406_gt_Savebackupbank);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -17337,7 +17213,6 @@ bool libEFA54406_gt_PlayerChoosesMode_Func (bool testConds, bool runActions) {
         if ((libEFA54406_gv_command_mode_is_enabled == true)) {
             UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringExternal("Param/Value/lib_EFA54406_E429E73D"));
             TriggerExecute(libEFA54406_gt_ToggleGameMode, true, false);
-            Wait(0.1, c_timeReal);
         }
         else {
             UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringExternal("Param/Value/lib_EFA54406_FC751CDE"));
@@ -17358,7 +17233,6 @@ bool libEFA54406_gt_PlayerChoosesMode_Func (bool testConds, bool runActions) {
         else {
             UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringExternal("Param/Value/lib_EFA54406_800C7D89"));
             TriggerExecute(libEFA54406_gt_ToggleGameMode, true, false);
-            Wait(0.1, c_timeReal);
         }
         if ((libEFA54406_gv_auto_mode_is_enabled == true)) {
             UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringExternal("Param/Value/lib_EFA54406_06EF70A5"));
@@ -18090,6 +17964,236 @@ void libEFA54406_gt_ChangeProductionCost_Init () {
     libEFA54406_gt_ChangeProductionCost = TriggerCreate("libEFA54406_gt_ChangeProductionCost_Func");
 }
 
+//--------------------------------------------------------------------------------------------------
+// Trigger: Player Victory Play Again
+//--------------------------------------------------------------------------------------------------
+bool libEFA54406_gt_PlayerVictoryPlayAgain_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    bool lv_simulation;
+
+    // Automatic Variable Declarations
+    int autoC9E6B4E9_val;
+
+    // Variable Initialization
+    lv_simulation = true;
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeVictoryPanel, false);
+    autoC9E6B4E9_val = EventVictoryPanelDifficultySelected();
+    if (autoC9E6B4E9_val == 4) {
+        libEFA54406_gf_create_context("player_action", "Player chose to replay the mission on Brutal difficulty", true);
+        TriggerDebugOutput(1, (StringExternal("Param/Value/lib_EFA54406_07EADF30") + StringExternal("Param/Value/lib_EFA54406_DCD42E87")), false);
+    }
+    else if (autoC9E6B4E9_val == 3) {
+        libEFA54406_gf_create_context("player_action", "Player chose to replay the mission on Hard difficulty", true);
+        TriggerDebugOutput(1, (StringExternal("Param/Value/lib_EFA54406_87B5E461") + StringExternal("Param/Value/lib_EFA54406_6028E76B")), false);
+    }
+    else if (autoC9E6B4E9_val == 2) {
+        libEFA54406_gf_create_context("player_action", "Player chose to replay the mission on Normal difficulty", true);
+        TriggerDebugOutput(1, (StringExternal("Param/Value/lib_EFA54406_2A2F68A6") + StringExternal("Param/Value/lib_EFA54406_9A6CF506")), false);
+    }
+    else if (autoC9E6B4E9_val == 1) {
+        libEFA54406_gf_create_context("player_action", "Player chose to replay the mission on Casual difficulty", true);
+        TriggerDebugOutput(1, (StringExternal("Param/Value/lib_EFA54406_06F37814") + StringExternal("Param/Value/lib_EFA54406_4537635B")), false);
+    }
+    else {
+        TriggerDebugOutput(1, (StringExternal("Param/Value/lib_EFA54406_E675F2F5") + StringExternal("Param/Value/lib_EFA54406_48AB6FAD")), false);
+    }
+    if ((libCamp_gv_tSX_IsSimulation == true)) {
+        lv_simulation = true;
+    }
+    else {
+        lv_simulation = false;
+    }
+    libCamp_gf_PrepareForMission(libCamp_gv_tS_CurrentMap, lv_simulation, true, EventVictoryPanelDifficultySelected());
+    Wait(1.0, c_timeReal);
+    GameOver(1, c_gameOverVictory, false, false);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libEFA54406_gt_PlayerVictoryPlayAgain_Init () {
+    libEFA54406_gt_PlayerVictoryPlayAgain = TriggerCreate("libEFA54406_gt_PlayerVictoryPlayAgain_Func");
+    TriggerAddEventVictoryPanelPlayMissionAgain(libEFA54406_gt_PlayerVictoryPlayAgain, c_playerAny);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Player Victory Continue
+//--------------------------------------------------------------------------------------------------
+bool libEFA54406_gt_PlayerVictoryContinue_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeVictoryPanel, false);
+    libEFA54406_gf_create_context("player_action", "Player chose to close the Victory screen and continue", true);
+    Wait(1.0, c_timeReal);
+    if ((libCamp_gv_tS_CurrentMap != libCamp_ge_MapID_MapTValerian03)) {
+        GameOver(1, c_gameOverVictory, false, false);
+        return true;
+    }
+
+    TriggerExecute(libEFA54406_gt_NeuroIntegrationCampaignVictory, true, false);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libEFA54406_gt_PlayerVictoryContinue_Init () {
+    libEFA54406_gt_PlayerVictoryContinue = TriggerCreate("libEFA54406_gt_PlayerVictoryContinue_Func");
+    TriggerAddEventVictoryPanelExit(libEFA54406_gt_PlayerVictoryContinue, c_playerAny);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Neuro Integration Campaign Victory
+//--------------------------------------------------------------------------------------------------
+bool libEFA54406_gt_NeuroIntegrationCampaignVictory_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    UISetWorldVisible(PlayerGroupAll(), false);
+    UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeVictoryPanel, false);
+    UISetCursorVisible(PlayerGroupAll(), false);
+    SoundtrackDefault(PlayerGroupAll(), c_soundtrackCategoryMusic, null, c_soundtrackCueAny, c_soundtrackIndexAny);
+    SoundtrackDefault(PlayerGroupAll(), c_soundtrackCategoryAmbience, null, c_soundtrackCueAny, c_soundtrackIndexAny);
+    SoundtrackStop(PlayerGroupAll(), c_soundtrackCategoryMusic, true);
+    SoundtrackStop(PlayerGroupAll(), c_soundtrackCategoryAmbience, true);
+    SoundStopAllTriggerSounds(true);
+    TransmissionClearAll();
+    libNtve_gf_SetAllSoundChannelVolumes(libNtve_ge_VolumeChannelMode_Cinematic, PlayerGroupAll(), 0.0);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryAmbient, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryDoodad, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryFlames, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryCombat, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryVoice, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategorySpell, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategorySPieces, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategorySEmitters, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategorySAmbient, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryReady, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryMovement, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryMission, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryGather, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryFoley, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryDialogue, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryDeath, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryAlert, true);
+    SoundChannelMute(PlayerGroupAll(), c_soundCategoryBuild, true);
+    UISetCursorVisible(PlayerGroupAll(), false);
+    UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeBattleUI, false);
+    libCamp_gv_tS_EndCinematicFinished = false;
+    TriggerExecute(libCamp_gt_TS_EndCinematic, true, true);
+    if ((libCamp_gv_tS_EndCinematicFinished == false)) {
+        TransmissionClearAll();
+    }
+
+    UISetCursorVisible(PlayerGroupAll(), true);
+    UISetMode(PlayerGroupAll(), c_uiModeFullscreen, c_transitionDurationImmediate);
+    UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeBattleUI, true);
+    TriggerExecute(libEFA54406_gt_NeuroIntegrationCredits, true, true);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libEFA54406_gt_NeuroIntegrationCampaignVictory_Init () {
+    libEFA54406_gt_NeuroIntegrationCampaignVictory = TriggerCreate("libEFA54406_gt_NeuroIntegrationCampaignVictory_Func");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Neuro Integration Credits
+//--------------------------------------------------------------------------------------------------
+bool libEFA54406_gt_NeuroIntegrationCredits_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    DialogCreate(3000, 2000, c_anchorCenter, 0, 0, false);
+    libEFA54406_gv_credits_dialog = DialogLastCreated();
+    libNtve_gf_CreateDialogItemLabel(libEFA54406_gv_credits_dialog, 1500, 1000, c_anchorCenter, -245, 0, StringExternal("Param/Value/lib_EFA54406_846E4F9C"), ColorWithAlpha(0,0,0,0), false, 2.0);
+    libNtve_gf_CreateDialogItemLabel(libEFA54406_gv_credits_dialog, 1000, 1000, c_anchorCenter, -490, 50, StringExternal("Param/Value/lib_EFA54406_728ACDDF"), ColorWithAlpha(0,0,0,0), false, 2.0);
+    libNtve_gf_CreateDialogItemLabel(libEFA54406_gv_credits_dialog, 1500, 1000, c_anchorCenter, -250, 120, StringExternal("Param/Value/lib_EFA54406_629CFFE0"), ColorWithAlpha(0,0,0,0), false, 2.0);
+    libNtve_gf_CreateDialogItemLabel(libEFA54406_gv_credits_dialog, 1000, 1000, c_anchorCenter, -490, 460, StringExternal("Param/Value/lib_EFA54406_7B133749"), ColorWithAlpha(0,0,0,0), false, 2.0);
+    libNtve_gf_CreateDialogItemLabel(libEFA54406_gv_credits_dialog, 1500, 1000, c_anchorCenter, -250, 510, StringExternal("Param/Value/lib_EFA54406_A5C0D4D5"), ColorWithAlpha(0,0,0,0), false, 2.0);
+    libNtve_gf_CreateDialogItemLabel(libEFA54406_gv_credits_dialog, 1000, 1000, c_anchorCenter, -490, 700, StringExternal("Param/Value/lib_EFA54406_7B8E4B92"), ColorWithAlpha(0,0,0,0), false, 2.0);
+    libNtve_gf_CreateDialogItemLabel(libEFA54406_gv_credits_dialog, 1500, 1000, c_anchorCenter, -250, 750, StringExternal("Param/Value/lib_EFA54406_66D96616"), ColorWithAlpha(0,0,0,0), false, 2.0);
+    libNtve_gf_CreateDialogItemButton(libEFA54406_gv_credits_dialog, 150, 45, c_anchorCenter, 95, 264, StringToText(""), StringExternal("Param/Value/lib_EFA54406_C8F4CE1A"), "");
+    libEFA54406_gv_credits_dialog_donation_button = DialogControlLastCreated();
+    libNtve_gf_CreateDialogItemButton(libEFA54406_gv_credits_dialog, 300, 120, c_anchorBottom, 885, 430, StringToText(""), StringExternal("Param/Value/lib_EFA54406_18B7A9E7"), "");
+    libEFA54406_gv_credits_dialog_game_credits_button = DialogControlLastCreated();
+    DialogSetVisible(libEFA54406_gv_credits_dialog, PlayerGroupAll(), true);
+    libEFA54406_gf_create_context("credits", "Congratulations! You have beaten the StarCraft 2 Wings of Liberty Campaign. Thank you for playing! It would not have been possible without you", false);
+    SoundPlayForPlayer(SoundLink("NeuroIntegrationCredits", 1), c_maxPlayers, PlayerGroupAll(), 100.0, 0.0);
+    libEFA54406_gv_credits_music = SoundLastPlayed();
+    Wait(SoundLengthSync(SoundLink("NeuroIntegrationCredits", 1)), c_timeReal);
+    if ((libEFA54406_gv_game_credits_started == false)) {
+        SoundPlayForPlayer(SoundLink("NeuroIntegrationCredits", 0), c_maxPlayers, PlayerGroupAll(), 100.0, 0.0);
+        libEFA54406_gv_credits_music = SoundLastPlayed();
+    }
+
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libEFA54406_gt_NeuroIntegrationCredits_Init () {
+    libEFA54406_gt_NeuroIntegrationCredits = TriggerCreate("libEFA54406_gt_NeuroIntegrationCredits_Func");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Credits Button Response
+//--------------------------------------------------------------------------------------------------
+bool libEFA54406_gt_CreditsButtonResponse_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    int auto726DC7B6_val;
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    auto726DC7B6_val = EventDialogControl();
+    if (auto726DC7B6_val == libEFA54406_gv_credits_dialog_donation_button) {
+        while ((libEFA54406_gv_bankwriteallowed == false)) {
+            Wait(0.01, c_timeGame);
+        }
+        libEFA54406_gv_bankwriteallowed = false;
+        BankValueSetFromString(libEFA54406_gv_neuroIntegration, "game_state", "web_address", "https://www.paypal.com/paypalme/ArthurFWiese");
+        BankSave(libEFA54406_gv_neuroIntegration);
+        libEFA54406_gv_bankwriteallowed = true;
+    }
+    else if (auto726DC7B6_val == libEFA54406_gv_credits_dialog_game_credits_button) {
+        DialogSetVisible(libEFA54406_gv_credits_dialog, PlayerGroupAll(), false);
+        SoundStop(libEFA54406_gv_credits_music, true);
+        libEFA54406_gv_game_credits_started = true;
+        TriggerExecute(libCamp_gt_TS_EndCredits, true, true);
+        TriggerDebugOutput(1, StringExternal("Param/Value/lib_EFA54406_F2EE450B"), false);
+        CinematicFade(false, 0.5, c_fadeStyleNormal, Color(0.00, 0.00, 0.00), 0.0, true);
+        if ((libCamp_gv_tSX_IsSimulation == false)) {
+            GameSetNextMap("");
+        }
+
+        GameOver(1, c_gameOverVictory, false, false);
+    }
+    else {
+    }
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libEFA54406_gt_CreditsButtonResponse_Init () {
+    libEFA54406_gt_CreditsButtonResponse = TriggerCreate("libEFA54406_gt_CreditsButtonResponse_Func");
+    TriggerAddEventDialogControl(libEFA54406_gt_CreditsButtonResponse, c_playerAny, c_invalidDialogControlId, c_triggerControlEventTypeClick);
+}
+
 void libEFA54406_InitTriggers () {
     libEFA54406_gt_Executeactionsglobal_Init();
     libEFA54406_gt_Stopexecutionglobal_Init();
@@ -18176,8 +18280,6 @@ void libEFA54406_InitTriggers () {
     libEFA54406_gt_PlayerTransformsCCtoPF_Init();
     libEFA54406_gt_CCTransformedtoPF_Init();
     libEFA54406_gt_VictoryAchieved_Init();
-    libEFA54406_gt_PlayerVictoryPlayAgain_Init();
-    libEFA54406_gt_PlayerVictoryContinue_Init();
     libEFA54406_gt_Currentresources_Init();
     libEFA54406_gt_Currentsupply_Init();
     libEFA54406_gt_Currentupgrades_Init();
@@ -18195,11 +18297,15 @@ void libEFA54406_InitTriggers () {
     libEFA54406_gt_BlockCommands_Init();
     libEFA54406_gt_ClearQueue_Init();
     libEFA54406_gt_InitLoad_Init();
-    libEFA54406_gt_Savebackupbankinit_Init();
     libEFA54406_gt_Savebackupbank_Init();
     libEFA54406_gt_PlayerChoosesMode_Init();
     libEFA54406_gt_ToggleGameMode_Init();
     libEFA54406_gt_ChangeProductionCost_Init();
+    libEFA54406_gt_PlayerVictoryPlayAgain_Init();
+    libEFA54406_gt_PlayerVictoryContinue_Init();
+    libEFA54406_gt_NeuroIntegrationCampaignVictory_Init();
+    libEFA54406_gt_NeuroIntegrationCredits_Init();
+    libEFA54406_gt_CreditsButtonResponse_Init();
 }
 
 //--------------------------------------------------------------------------------------------------
