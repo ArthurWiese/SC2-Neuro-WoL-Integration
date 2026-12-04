@@ -254,6 +254,7 @@ Actor/Name/WallOfFire23=BEAM Actor Medium
 Actor/Name/Wraith2=Wraith
 Actor/Name/Wraith3=Wraith
 Actor/Name/Wraith6=Wraith
+Actor/Name/WraithGroundAttack2=Wraith Ground Attack Elite
 Behavior/EditorPrefix/ScavengingSystemsMechDeath2=Vulture -
 Behavior/EditorPrefix/ScavengingSystemsMechDeath22=Vulture -
 Behavior/EditorPrefix/ScavengingSystemsMechDeath222=Vulture -

@@ -1722,4 +1722,14 @@
             <Image value="Assets\Textures\Wireframe-Terran-wraith.dds"/>
         </Wireframe>
     </CActorUnit>
+    <CActorAction id="WraithGroundAttack2" parent="GenericAttack" effectImpact="WraithGU2" effectLaunch="WraithGLaunchMissile2">
+        <LaunchAttachQuery Methods="AMFilterWeaponBottom"/>
+        <LaunchAssets Model="WraithGroundAttackLaunch" Sound="WraithGroundAttackLaunch"/>
+        <Beam value="WraithGroundAttackBeam"/>
+        <Missile value="WraithGroundAttackMissile"/>
+        <ImpactMap index="None" Model="WraithGroundAttackImpact" Sound="Wraith_GroundAttackImpact" ModelReaction="WraithGroundAttackImpactReaction"/>
+        <ImpactMap index="Shield" Sound="WraithGroundAttackImpactShield" ModelReaction="WraithGroundAttackImpactReactionShield"/>
+        <DamageMap index="None" Model="WraithGroundAttackDamage" Sound="WraithGroundAttackDamage" ModelReaction="WraithGroundAttackDamageReaction"/>
+        <DamageMap index="Shield" Sound="WraithGroundAttackDamageShield" ModelReaction="WraithGroundAttackDamageReactionShield"/>
+    </CActorAction>
 </Catalog>
