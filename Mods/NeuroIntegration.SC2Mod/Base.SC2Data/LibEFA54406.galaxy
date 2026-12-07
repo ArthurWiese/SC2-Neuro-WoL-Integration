@@ -9178,7 +9178,7 @@ bool libEFA54406_gt_Executeactionsglobal_Func (bool testConds, bool runActions) 
         TriggerExecute(libEFA54406_gt_StartupContext, true, false);
     }
 
-    if ((BankKeyExists(BankLastCreated(), "game_state", "display_name") == true) && (BankValueGetAsString(BankLastCreated(), "game_state", "display_name") != libEFA54406_gv_displayNameString) && (BankValueGetAsString(BankLastCreated(), "game_state", "display_name") != "")) {
+    if ((BankValueGetAsString(BankLastCreated(), "game_state", "display_name") != "")) {
         libEFA54406_gv_displayNameString = BankValueGetAsString(BankLastCreated(), "game_state", "display_name");
         auto89E4B579_val = libEFA54406_gv_displayNameString;
         if (auto89E4B579_val == "Neuro-sama") {
@@ -9191,6 +9191,7 @@ bool libEFA54406_gt_Executeactionsglobal_Func (bool testConds, bool runActions) 
             libEFA54406_gv_displayNameText = StringToText(libEFA54406_gv_displayNameString);
             libEFA54406_gv_displayNameText = TextWithColor(libEFA54406_gv_displayNameText, Color(100.00, 50.20, 75.29));
         }
+        BankValueSetFromString(BankLastCreated(), "game_state", "display_name", "");
     }
 
     if ((BankValueGetAsFlag(BankLastCreated(), "do_action", "chat_message") == true)) {
@@ -17035,26 +17036,6 @@ bool libEFA54406_gt_CleanUp_Func (bool testConds, bool runActions) {
         return true;
     }
 
-    TriggerExecute(libEFA54406_gt_CleanNeuroIntegrationbank, false, true);
-    return true;
-}
-
-//--------------------------------------------------------------------------------------------------
-void libEFA54406_gt_CleanUp_Init () {
-    libEFA54406_gt_CleanUp = TriggerCreate("libEFA54406_gt_CleanUp_Func");
-    TriggerAddEventPlayerLeft(libEFA54406_gt_CleanUp, 1, c_gameResultUndecided);
-}
-
-//--------------------------------------------------------------------------------------------------
-// Trigger: Clean NeuroIntegration bank
-//--------------------------------------------------------------------------------------------------
-bool libEFA54406_gt_CleanNeuroIntegrationbank_Func (bool testConds, bool runActions) {
-    // Automatic Variable Declarations
-    // Actions
-    if (!runActions) {
-        return true;
-    }
-
     BankValueSetFromFlag(libEFA54406_gv_neuroIntegration, "game_state", "in_mission", false);
     BankSectionRemove(libEFA54406_gv_neuroIntegration, "game_context");
     BankSectionRemove(libEFA54406_gv_neuroIntegration, "possible_actions");
@@ -17066,8 +17047,9 @@ bool libEFA54406_gt_CleanNeuroIntegrationbank_Func (bool testConds, bool runActi
 }
 
 //--------------------------------------------------------------------------------------------------
-void libEFA54406_gt_CleanNeuroIntegrationbank_Init () {
-    libEFA54406_gt_CleanNeuroIntegrationbank = TriggerCreate("libEFA54406_gt_CleanNeuroIntegrationbank_Func");
+void libEFA54406_gt_CleanUp_Init () {
+    libEFA54406_gt_CleanUp = TriggerCreate("libEFA54406_gt_CleanUp_Func");
+    TriggerAddEventPlayerLeft(libEFA54406_gt_CleanUp, 1, c_gameResultUndecided);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -18293,7 +18275,6 @@ void libEFA54406_InitTriggers () {
     libEFA54406_gt_CreateNeuroIntegrationbank_Init();
     libEFA54406_gt_DisableAchievementsCheats_Init();
     libEFA54406_gt_CleanUp_Init();
-    libEFA54406_gt_CleanNeuroIntegrationbank_Init();
     libEFA54406_gt_BlockCommands_Init();
     libEFA54406_gt_ClearQueue_Init();
     libEFA54406_gt_InitLoad_Init();

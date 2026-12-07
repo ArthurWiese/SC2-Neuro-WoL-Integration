@@ -207,7 +207,6 @@ Trigger/Name/lib_EFA54406_CCE76324=Nuke is launched
 Trigger/Name/lib_EFA54406_CDA08704=Gas Change
 Trigger/Name/lib_EFA54406_D265FC12=Load Ability Bank
 Trigger/Name/lib_EFA54406_D2799A97=Unit Attacked Weapon
-Trigger/Name/lib_EFA54406_D78CAD40=Clean NeuroIntegration bank
 Trigger/Name/lib_EFA54406_D9D605B9=Execute actions global
 Trigger/Name/lib_EFA54406_DB758835=Credits Button Response
 Trigger/Name/lib_EFA54406_DDA24F94=Mothership Wormhole Transit
