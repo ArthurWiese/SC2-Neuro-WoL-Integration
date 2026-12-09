@@ -10892,6 +10892,14 @@ bool libEFA54406_gt_UnitDies_Func (bool testConds, bool runActions) {
         if (!((UnitGetType(EventUnit()) != "MULE"))) {
             return false;
         }
+
+        if (!((UnitGetType(EventUnit()) != "SS_Fighter"))) {
+            return false;
+        }
+
+        if (!((UnitGetType(EventUnit()) != "SS_Interceptor"))) {
+            return false;
+        }
     }
 
     // Actions
@@ -10901,6 +10909,7 @@ bool libEFA54406_gt_UnitDies_Func (bool testConds, bool runActions) {
 
     lv_name_of_unit = UnitGetName(EventUnit());
     lv_name_of_unit_string = TextToString(lv_name_of_unit);
+    lv_name_of_unit_string = StringReplaceWord(lv_name_of_unit_string, "SS_", "", c_stringReplaceAll, c_stringCase);
     if ((EventPlayer() == 1)) {
         if ((libNtve_gf_KillingPlayer() == 1)) {
             if ((EventUnitDamageDeathCheck(c_deathTypeTimeout) == true)) {
