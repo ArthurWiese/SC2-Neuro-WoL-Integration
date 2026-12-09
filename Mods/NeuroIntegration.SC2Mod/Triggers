@@ -17,6 +17,8 @@
             <Item Type="Trigger" Library="EFA54406" Id="A0833DC2"/>
             <Item Type="Trigger" Library="EFA54406" Id="11875618"/>
             <Item Type="Variable" Library="EFA54406" Id="4AA9B1F8"/>
+            <Item Type="Variable" Library="EFA54406" Id="952B7EDE"/>
+            <Item Type="Variable" Library="EFA54406" Id="F3ECD578"/>
             <Item Type="Variable" Library="EFA54406" Id="AF6F81F5"/>
             <Item Type="Variable" Library="EFA54406" Id="184C9194"/>
             <Item Type="Variable" Library="EFA54406" Id="669DDF17"/>
@@ -84573,8 +84575,7 @@
         </Element>
         <Element Type="Param" Id="738EA457">
             <ParameterDef Type="ParamDef" Library="Ntve" Id="00000419"/>
-            <Value>0.4</Value>
-            <ValueType Type="fixed"/>
+            <Variable Type="Variable" Library="EFA54406" Id="952B7EDE"/>
         </Element>
         <Element Type="Param" Id="D9C00AD8">
             <ParameterDef Type="ParamDef" Library="Ntve" Id="00000420"/>
@@ -85457,8 +85458,7 @@
         </Element>
         <Element Type="Param" Id="F20CC666">
             <ParameterDef Type="ParamDef" Library="Ntve" Id="00000419"/>
-            <Value>0.3</Value>
-            <ValueType Type="fixed"/>
+            <Variable Type="Variable" Library="EFA54406" Id="952B7EDE"/>
         </Element>
         <Element Type="Param" Id="41B2411F">
             <ParameterDef Type="ParamDef" Library="Ntve" Id="00000420"/>
@@ -188078,6 +188078,26 @@
         <Element Type="Param" Id="076D32B9">
             <Value>true</Value>
             <ValueType Type="bool"/>
+        </Element>
+        <Element Type="Variable" Id="952B7EDE">
+            <VariableType>
+                <Type Value="fixed"/>
+            </VariableType>
+            <Value Type="Param" Library="EFA54406" Id="E0AFA992"/>
+        </Element>
+        <Element Type="Param" Id="E0AFA992">
+            <Value>0.2</Value>
+            <ValueType Type="fixed"/>
+        </Element>
+        <Element Type="Variable" Id="F3ECD578">
+            <VariableType>
+                <Type Value="fixed"/>
+            </VariableType>
+            <Value Type="Param" Library="EFA54406" Id="AA492169"/>
+        </Element>
+        <Element Type="Param" Id="AA492169">
+            <Value>0.2</Value>
+            <ValueType Type="fixed"/>
         </Element>
         <Element Type="Variable" Id="AF6F81F5">
             <VariableType>

@@ -146,6 +146,8 @@ void libEFA54406_InitVariables () {
         libEFA54406_gv_bonus_objectives[init_i] = c_invalidObjectiveId;
     }
     libEFA54406_gv_bankwriteallowed = true;
+    libEFA54406_gv_integration_write_window = 0.2;
+    libEFA54406_gv_game_write_window = 0.2;
     libEFA54406_gv_displayNameString = "Neuro-sama";
     libEFA54406_gv_displayNameText = StringExternal("Param/Value/lib_EFA54406_27B19F2C");
     libEFA54406_gv_command_mode_is_enabled = true;
@@ -10478,7 +10480,7 @@ bool libEFA54406_gt_StartupContext_Func (bool testConds, bool runActions) {
 
     libEFA54406_gv_startup_context_cd = true;
     TriggerExecute(libEFA54406_gt_StartupContextCooldown, true, false);
-    Wait(0.4, c_timeReal);
+    Wait(libEFA54406_gv_integration_write_window, c_timeReal);
     TriggerSendEvent("startup_context");
     if ((libEFA54406_gv_is_intermission == false)) {
         libEFA54406_gf_create_context("mission_intro", "You have entered a mission. You can assist the player and have access to powerful abilities which use a regenerating Energy resource.", true);
@@ -10620,7 +10622,7 @@ bool libEFA54406_gt_PlayerActivityContext_Func (bool testConds, bool runActions)
     }
 
     if ((libEFA54406_gv_is_intermission == false) && (libEFA54406_gv_is_blocking == false)) {
-        Wait(0.3, c_timeReal);
+        Wait(libEFA54406_gv_integration_write_window, c_timeReal);
         TriggerExecute(libEFA54406_gt_PlayerSelectedUnitsContextCompare, true, false);
         TriggerExecute(libEFA54406_gt_CombatContext, true, false);
         TriggerExecute(libEFA54406_gt_UnitAttackedContext, true, false);
