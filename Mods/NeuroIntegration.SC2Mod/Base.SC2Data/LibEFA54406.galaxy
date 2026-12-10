@@ -146,7 +146,7 @@ void libEFA54406_InitVariables () {
         libEFA54406_gv_bonus_objectives[init_i] = c_invalidObjectiveId;
     }
     libEFA54406_gv_bankwriteallowed = true;
-    libEFA54406_gv_integration_write_window = 0.2;
+    libEFA54406_gv_integration_write_window = 0.1;
     libEFA54406_gv_game_write_window = 0.2;
     libEFA54406_gv_displayNameString = "Neuro-sama";
     libEFA54406_gv_displayNameText = StringExternal("Param/Value/lib_EFA54406_27B19F2C");
@@ -2366,7 +2366,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         autoC8109E0E_val = libEFA54406_gv_level_energy_regeneration;
         if (autoC8109E0E_val == 0) {
             if ((lv_completed_missions >= 4)) {
-                if ((lv_completed_missions == 4) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 4) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Energy_Regeneration, StringExternal("Param/Value/lib_EFA54406_7A2E2A78"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Energy_Regeneration, StringExternal("Param/Value/lib_EFA54406_00A0D00E"), PlayerGroupAll());
                 }
@@ -2400,7 +2400,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         auto3EE00E78_val = libEFA54406_gv_level_initial_energy;
         if (auto3EE00E78_val == 0) {
             if ((lv_completed_missions >= 4)) {
-                if ((lv_completed_missions == 4) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 4) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Initial_Energy, StringExternal("Param/Value/lib_EFA54406_A4E547C3"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Initial_Energy, StringExternal("Param/Value/lib_EFA54406_E4777634"), PlayerGroupAll());
                 }
@@ -2429,7 +2429,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         }
         autoB9BBCB27_val = libEFA54406_gv_level_heal_units;
         if (autoB9BBCB27_val == 0) {
-            if ((lv_completed_missions == 0) && (libEFA54406_gv_info_not_yet_shown == true)) {
+            if ((lv_completed_missions == 0) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                 libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Heal, StringExternal("Param/Value/lib_EFA54406_B6A6FBD0"), PlayerGroupAll());
                 libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Heal, StringExternal("Param/Value/lib_EFA54406_6A21A78A"), PlayerGroupAll());
             }
@@ -2459,7 +2459,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         autoC181AB30_val = libEFA54406_gv_level_shields;
         if (autoC181AB30_val == 0) {
             if ((lv_completed_missions >= 2)) {
-                if ((lv_completed_missions == 2) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 2) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Shields, StringExternal("Param/Value/lib_EFA54406_341AF50D"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Shields, StringExternal("Param/Value/lib_EFA54406_BA3FADF3"), PlayerGroupAll());
                 }
@@ -2489,7 +2489,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         autoC6DE684B_val = libEFA54406_gv_level_restore_unit_energy;
         if (autoC6DE684B_val == 0) {
             if ((lv_completed_missions >= 4)) {
-                if ((lv_completed_missions == 4) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 4) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Restore_Energy, StringExternal("Param/Value/lib_EFA54406_2C5828E7"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Restore_Energy, StringExternal("Param/Value/lib_EFA54406_EC253369"), PlayerGroupAll());
                 }
@@ -2518,7 +2518,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         }
         auto8E38533A_val = libEFA54406_gv_level_buff_movement_attack_speed;
         if (auto8E38533A_val == 0) {
-            if ((lv_completed_missions == 0) && (libEFA54406_gv_info_not_yet_shown == true)) {
+            if ((lv_completed_missions == 0) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                 libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Stimpack, StringExternal("Param/Value/lib_EFA54406_A05CA6C4"), PlayerGroupAll());
                 libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Stimpack, StringExternal("Param/Value/lib_EFA54406_D320C5A3"), PlayerGroupAll());
             }
@@ -2544,7 +2544,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         auto9FB4A3FA_val = libEFA54406_gv_level_buff_range;
         if (auto9FB4A3FA_val == 0) {
             if ((lv_completed_missions >= 4)) {
-                if ((lv_completed_missions == 4) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 4) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_RangeUP, StringExternal("Param/Value/lib_EFA54406_93FBA11F"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_RangeUP, StringExternal("Param/Value/lib_EFA54406_A0D309A4"), PlayerGroupAll());
                 }
@@ -2574,7 +2574,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         auto8D072D2C_val = libEFA54406_gv_level_buff_construction_production_research_speed;
         if (auto8D072D2C_val == 0) {
             if ((lv_completed_missions >= 4)) {
-                if ((lv_completed_missions == 4) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 4) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Building_Speed, StringExternal("Param/Value/lib_EFA54406_7E0B5F82"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Building_Speed, StringExternal("Param/Value/lib_EFA54406_EEC1EA70"), PlayerGroupAll());
                 }
@@ -2604,7 +2604,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         autoF6BB88DC_val = libEFA54406_gv_level_get_resources;
         if (autoF6BB88DC_val == 0) {
             if ((lv_completed_missions >= 4)) {
-                if ((lv_completed_missions == 4) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 4) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Resources, StringExternal("Param/Value/lib_EFA54406_DD9E348E"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Resources, StringExternal("Param/Value/lib_EFA54406_D43A23F0"), PlayerGroupAll());
                 }
@@ -2634,7 +2634,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         auto5A3FAF81_val = libEFA54406_gv_level_call_structure;
         if (auto5A3FAF81_val == 0) {
             if ((lv_completed_missions >= 1)) {
-                if ((lv_completed_missions == 1) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 1) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Call_Structure, StringExternal("Param/Value/lib_EFA54406_37925FED"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Call_Structure, StringExternal("Param/Value/lib_EFA54406_93AF0CB7"), PlayerGroupAll());
                 }
@@ -2664,7 +2664,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         auto46A1F19A_val = libEFA54406_gv_level_call_backup;
         if (auto46A1F19A_val == 0) {
             if ((lv_completed_missions >= 1)) {
-                if ((lv_completed_missions == 1) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 1) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Call_Backup, StringExternal("Param/Value/lib_EFA54406_0245F730"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Call_Backup, StringExternal("Param/Value/lib_EFA54406_84515CCB"), PlayerGroupAll());
                 }
@@ -2694,7 +2694,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         autoC6575355_val = libEFA54406_gv_level_slow_enemies;
         if (autoC6575355_val == 0) {
             if ((lv_completed_missions >= 2)) {
-                if ((lv_completed_missions == 2) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 2) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Slowdown, StringExternal("Param/Value/lib_EFA54406_52C0F9A1"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Slowdown, StringExternal("Param/Value/lib_EFA54406_7A33B378"), PlayerGroupAll());
                 }
@@ -2724,7 +2724,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         autoE9A4FEDE_val = libEFA54406_gv_level_nuke;
         if (autoE9A4FEDE_val == 0) {
             if ((lv_completed_missions >= 3)) {
-                if ((lv_completed_missions == 3) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 3) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Nuke, StringExternal("Param/Value/lib_EFA54406_CD7F5ACF"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Nuke, StringExternal("Param/Value/lib_EFA54406_00113E21"), PlayerGroupAll());
                 }
@@ -2758,7 +2758,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         auto31A242E4_val = libEFA54406_gv_level_purifier_beam;
         if (auto31A242E4_val == 0) {
             if ((lv_completed_missions >= 3)) {
-                if ((lv_completed_missions == 3) && (libEFA54406_gv_info_not_yet_shown == true)) {
+                if ((lv_completed_missions == 3) && ((libEFA54406_gv_info_not_yet_shown == true) || ((libEFA54406_gv_info_not_yet_shown == false) && (libEFA54406_gv_used_choice_this_mission == false)))) {
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_current_Purifier_Beam, StringExternal("Param/Value/lib_EFA54406_45AF6FAA"), PlayerGroupAll());
                     libNtve_gf_SetDialogItemText(libEFA54406_gv_abilities_info_next_Purifier_Beam, StringExternal("Param/Value/lib_EFA54406_05E82F00"), PlayerGroupAll());
                 }
@@ -9171,9 +9171,19 @@ bool libEFA54406_gt_Executeactionsglobal_Func (bool testConds, bool runActions) 
         return true;
     }
 
-    libEFA54406_gv_bankwriteallowed = false;
+    Wait(0.01, c_timeReal);
     BankLoad("NeuroIntegration", 1);
     BankWait(BankLastCreated());
+    libEFA54406_gv_bankwriteallowed = true;
+    TriggerExecute(libEFA54406_gt_PlayerActivityContext, true, false);
+    Wait(libEFA54406_gv_game_write_window, c_timeReal);
+    libEFA54406_gv_bankwriteallowed = false;
+    BankValueSetFromInt(BankLastCreated(), "game_state", "active", (BankValueGetAsInt(BankLastCreated(), "game_state", "active") + 1));
+    BankSave(BankLastCreated());
+    Wait(libEFA54406_gv_integration_write_window, c_timeReal);
+    BankReload(BankLastCreated());
+    BankWait(BankLastCreated());
+    BankSave(BankLastCreated());
     libEFA54406_gv_currentbankbackupid = BankValueGetAsInt(BankLastCreated(), "game_state", "backup_bank_id");
     if ((BankValueGetAsFlag(BankLastCreated(), "game_state", "startup_context") == true)) {
         BankValueSetFromFlag(BankLastCreated(), "game_state", "startup_context", false);
@@ -9382,8 +9392,7 @@ bool libEFA54406_gt_Executeactionsglobal_Func (bool testConds, bool runActions) 
     }
 
     BankSave(BankLastCreated());
-    Wait(0.1, c_timeReal);
-    TriggerExecute(libEFA54406_gt_PlayerActivityContext, true, false);
+    Wait(0.01, c_timeReal);
     TriggerSendEvent("execute_actions_map");
     return true;
 }
@@ -10480,7 +10489,6 @@ bool libEFA54406_gt_StartupContext_Func (bool testConds, bool runActions) {
 
     libEFA54406_gv_startup_context_cd = true;
     TriggerExecute(libEFA54406_gt_StartupContextCooldown, true, false);
-    Wait(libEFA54406_gv_integration_write_window, c_timeReal);
     TriggerSendEvent("startup_context");
     if ((libEFA54406_gv_is_intermission == false)) {
         libEFA54406_gf_create_context("mission_intro", "You have entered a mission. You can assist the player and have access to powerful abilities which use a regenerating Energy resource.", true);
@@ -10622,7 +10630,6 @@ bool libEFA54406_gt_PlayerActivityContext_Func (bool testConds, bool runActions)
     }
 
     if ((libEFA54406_gv_is_intermission == false) && (libEFA54406_gv_is_blocking == false)) {
-        Wait(libEFA54406_gv_integration_write_window, c_timeReal);
         TriggerExecute(libEFA54406_gt_PlayerSelectedUnitsContextCompare, true, false);
         TriggerExecute(libEFA54406_gt_CombatContext, true, false);
         TriggerExecute(libEFA54406_gt_UnitAttackedContext, true, false);
@@ -16997,7 +17004,7 @@ bool libEFA54406_gt_CreateNeuroIntegrationbank_Func (bool testConds, bool runAct
     if ((libEFA54406_gv_is_intermission == false)) {
         TriggerEnable(libCamp_gt_TS_VSScreenContinue, false);
         TriggerEnable(libCamp_gt_TS_VSScreenPlayAgain, false);
-        libEFA54406_gf_create_context("mission_intro", "You have entered a mission. You can assist the player and have access to powerful abilities which use a regenerating Energy resource.", true);
+        libEFA54406_gf_create_context("mission_intro", "You have entered a mission. You can assist the player and have access to powerful abilities, which use a regenerating Energy resource.", true);
         if ((libEFA54406_gv_is_blocking == false)) {
             libEFA54406_gf_BlockContext(false);
         }
@@ -17117,19 +17124,26 @@ void libEFA54406_gt_ClearQueue_Init () {
 // Trigger: Init Load
 //--------------------------------------------------------------------------------------------------
 bool libEFA54406_gt_InitLoad_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    int lv_true_backup_id;
+
     // Automatic Variable Declarations
+    // Variable Initialization
+
     // Actions
     if (!runActions) {
         return true;
     }
 
+    lv_true_backup_id = libEFA54406_gv_currentbankbackupid;
     BankSave(libEFA54406_gv_abilities_bank);
     TriggerSendEvent("stop_execution");
-    BankRestore(libEFA54406_gv_neuroIntegration, 1, libEFA54406_gv_currentbankbackupid);
-    BankSave(libEFA54406_gv_neuroIntegration);
-    Wait(0.5, c_timeReal);
+    Wait(0.05, c_timeReal);
     TriggerSendEvent("stop_execution");
-    Wait(0.5, c_timeReal);
+    Wait(0.05, c_timeReal);
+    BankRestore(libEFA54406_gv_neuroIntegration, 1, lv_true_backup_id);
+    BankSave(libEFA54406_gv_neuroIntegration);
+    Wait(1.0, c_timeReal);
     TriggerSendEvent("execute_actions_global");
     TriggerExecute(libEFA54406_gt_StartupContext, true, false);
     return true;
@@ -17139,6 +17153,26 @@ bool libEFA54406_gt_InitLoad_Func (bool testConds, bool runActions) {
 void libEFA54406_gt_InitLoad_Init () {
     libEFA54406_gt_InitLoad = TriggerCreate("libEFA54406_gt_InitLoad_Func");
     TriggerAddEventLoadGameDone(libEFA54406_gt_InitLoad);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Save backup bank init
+//--------------------------------------------------------------------------------------------------
+bool libEFA54406_gt_Savebackupbankinit_Func (bool testConds, bool runActions) {
+    // Automatic Variable Declarations
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerSendEvent("save_backup_bank");
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libEFA54406_gt_Savebackupbankinit_Init () {
+    libEFA54406_gt_Savebackupbankinit = TriggerCreate("libEFA54406_gt_Savebackupbankinit_Func");
+    TriggerAddEventSaveGame(libEFA54406_gt_Savebackupbankinit);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -17158,7 +17192,7 @@ bool libEFA54406_gt_Savebackupbank_Func (bool testConds, bool runActions) {
 //--------------------------------------------------------------------------------------------------
 void libEFA54406_gt_Savebackupbank_Init () {
     libEFA54406_gt_Savebackupbank = TriggerCreate("libEFA54406_gt_Savebackupbank_Func");
-    TriggerAddEventSaveGame(libEFA54406_gt_Savebackupbank);
+    TriggerAddEventGeneric(libEFA54406_gt_Savebackupbank, "save_backup_bank");
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -18289,6 +18323,7 @@ void libEFA54406_InitTriggers () {
     libEFA54406_gt_BlockCommands_Init();
     libEFA54406_gt_ClearQueue_Init();
     libEFA54406_gt_InitLoad_Init();
+    libEFA54406_gt_Savebackupbankinit_Init();
     libEFA54406_gt_Savebackupbank_Init();
     libEFA54406_gt_PlayerChoosesMode_Init();
     libEFA54406_gt_ToggleGameMode_Init();

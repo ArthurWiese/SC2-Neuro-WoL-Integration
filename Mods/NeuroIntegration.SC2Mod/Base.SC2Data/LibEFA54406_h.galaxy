@@ -322,6 +322,7 @@ trigger libEFA54406_gt_CleanUp;
 trigger libEFA54406_gt_BlockCommands;
 trigger libEFA54406_gt_ClearQueue;
 trigger libEFA54406_gt_InitLoad;
+trigger libEFA54406_gt_Savebackupbankinit;
 trigger libEFA54406_gt_Savebackupbank;
 trigger libEFA54406_gt_PlayerChoosesMode;
 trigger libEFA54406_gt_ToggleGameMode;
