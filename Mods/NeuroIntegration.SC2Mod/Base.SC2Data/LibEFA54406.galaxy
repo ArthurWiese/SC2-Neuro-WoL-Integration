@@ -17023,9 +17023,6 @@ bool libEFA54406_gt_CreateNeuroIntegrationbank_Func (bool testConds, bool runAct
         libEFA54406_gf_create_action_1_arg("chat_message", true, "Post a message into the game chat", "string", -1);
     }
 
-    if ((libEFA54406_gv_command_mode_is_enabled == false)) {
-    }
-
     return true;
 }
 
