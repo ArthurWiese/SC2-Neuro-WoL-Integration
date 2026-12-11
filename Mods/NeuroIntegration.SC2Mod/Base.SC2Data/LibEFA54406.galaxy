@@ -6241,7 +6241,10 @@ bool auto_libEFA54406_gf_MissionFailure_TriggerFunc (bool testConds, bool runAct
 
     // Automatic Variable Declarations
     // Implementation
-    libEFA54406_gf_create_context("mission_state", ("Mission failed: " + lp_failure_reason), false);
+    if ((libEFA54406_gv_command_mode_is_enabled == false)) {
+        libEFA54406_gf_create_context("mission_state", ("Mission failed: " + lp_failure_reason), false);
+    }
+
     return true;
 }
 
@@ -14564,7 +14567,10 @@ bool libEFA54406_gt_VictoryAchieved_Func (bool testConds, bool runActions) {
     libEFA54406_gv_combat_context_cd = false;
     Wait(1.0, c_timeReal);
     libEFA54406_gf_BlockContext(true);
-    libEFA54406_gf_create_context("mission_state", "Mission completed!", false);
+    if ((libEFA54406_gv_command_mode_is_enabled == false)) {
+        libEFA54406_gf_create_context("mission_state", "Mission completed!", false);
+    }
+
     Wait(1.0, c_timeReal);
     libEFA54406_gf_BlockContext(true);
     return true;
@@ -17017,6 +17023,9 @@ bool libEFA54406_gt_CreateNeuroIntegrationbank_Func (bool testConds, bool runAct
         libEFA54406_gf_create_action_1_arg("chat_message", true, "Post a message into the game chat", "string", -1);
     }
 
+    if ((libEFA54406_gv_command_mode_is_enabled == false)) {
+    }
+
     return true;
 }
 
@@ -18159,7 +18168,10 @@ bool libEFA54406_gt_NeuroIntegrationCredits_Func (bool testConds, bool runAction
     libNtve_gf_CreateDialogItemButton(libEFA54406_gv_credits_dialog, 300, 120, c_anchorBottom, 885, 430, StringToText(""), StringExternal("Param/Value/lib_EFA54406_18B7A9E7"), "");
     libEFA54406_gv_credits_dialog_game_credits_button = DialogControlLastCreated();
     DialogSetVisible(libEFA54406_gv_credits_dialog, PlayerGroupAll(), true);
-    libEFA54406_gf_create_context("credits", "Congratulations! You have beaten the StarCraft 2 Wings of Liberty Campaign. Thank you for playing! It would not have been possible without you", false);
+    if ((libEFA54406_gv_command_mode_is_enabled == false)) {
+        libEFA54406_gf_create_context("credits", "Congratulations! You have beaten the StarCraft 2 Wings of Liberty Campaign. Thank you for playing! It would not have been possible without you", false);
+    }
+
     SoundPlayForPlayer(SoundLink("NeuroIntegrationCredits", 1), c_maxPlayers, PlayerGroupAll(), 100.0, 0.0);
     libEFA54406_gv_credits_music = SoundLastPlayed();
     Wait(SoundLengthSync(SoundLink("NeuroIntegrationCredits", 1)), c_timeReal);

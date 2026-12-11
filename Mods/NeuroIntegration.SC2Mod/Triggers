@@ -123583,7 +123583,7 @@
             <Action Type="FunctionCall" Library="EFA54406" Id="B38A794D"/>
             <Action Type="Comment" Library="EFA54406" Id="2E2C7BB9"/>
             <Action Type="FunctionCall" Library="EFA54406" Id="1112DC38"/>
-            <Action Type="FunctionCall" Library="EFA54406" Id="225C433A"/>
+            <Action Type="FunctionCall" Library="EFA54406" Id="0E02DB59"/>
             <Action Type="Comment" Library="EFA54406" Id="8A9C68AB"/>
             <Action Type="FunctionCall" Library="EFA54406" Id="0B70B37F"/>
             <Action Type="FunctionCall" Library="EFA54406" Id="46A14832"/>
@@ -123635,8 +123635,14 @@
             <Value>true</Value>
             <ValueType Type="bool"/>
         </Element>
+        <Element Type="FunctionCall" Id="0E02DB59">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000137"/>
+            <FunctionCall Type="FunctionCall" Library="EFA54406" Id="225C433A"/>
+            <FunctionCall Type="FunctionCall" Library="EFA54406" Id="D0967D27"/>
+        </Element>
         <Element Type="FunctionCall" Id="225C433A">
             <FunctionDef Type="FunctionDef" Library="EFA54406" Id="36F6B028"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
             <Parameter Type="Param" Library="EFA54406" Id="40A89E55"/>
             <Parameter Type="Param" Library="EFA54406" Id="73A37587"/>
             <Parameter Type="Param" Library="EFA54406" Id="AB4B119A"/>
@@ -123655,6 +123661,26 @@
             <ParameterDef Type="ParamDef" Library="EFA54406" Id="9A1BE2F9"/>
             <Value>Mission completed!</Value>
             <ValueType Type="string"/>
+        </Element>
+        <Element Type="FunctionCall" Id="D0967D27">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000003"/>
+            <Parameter Type="Param" Library="EFA54406" Id="7F0E0305"/>
+            <Parameter Type="Param" Library="EFA54406" Id="1546C0B7"/>
+            <Parameter Type="Param" Library="EFA54406" Id="7A2698E8"/>
+        </Element>
+        <Element Type="Param" Id="7F0E0305">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
+            <Variable Type="Variable" Library="EFA54406" Id="43E0D5BC"/>
+        </Element>
+        <Element Type="Param" Id="1546C0B7">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
+            <Preset Type="PresetValue" Library="Ntve" Id="1E7A4625"/>
+        </Element>
+        <Element Type="Param" Id="7A2698E8">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
+            <Value>false</Value>
+            <ValueType Type="bool"/>
         </Element>
         <Element Type="Comment" Id="8A9C68AB">
             <Comment>
@@ -123688,7 +123714,7 @@
             <FlagAction/>
             <FlagCreateThread/>
             <Parameter Type="ParamDef" Library="EFA54406" Id="1A293921"/>
-            <FunctionCall Type="FunctionCall" Library="EFA54406" Id="70781BF6"/>
+            <FunctionCall Type="FunctionCall" Library="EFA54406" Id="03F04499"/>
         </Element>
         <Element Type="ParamDef" Id="1A293921">
             <ParameterType>
@@ -123699,8 +123725,14 @@
         <Element Type="Param" Id="7B23A4B5">
             <ValueType Type="string"/>
         </Element>
+        <Element Type="FunctionCall" Id="03F04499">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000137"/>
+            <FunctionCall Type="FunctionCall" Library="EFA54406" Id="70781BF6"/>
+            <FunctionCall Type="FunctionCall" Library="EFA54406" Id="9DD7B39A"/>
+        </Element>
         <Element Type="FunctionCall" Id="70781BF6">
             <FunctionDef Type="FunctionDef" Library="EFA54406" Id="36F6B028"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
             <Parameter Type="Param" Library="EFA54406" Id="2474B5B6"/>
             <Parameter Type="Param" Library="EFA54406" Id="F8BEB5B0"/>
             <Parameter Type="Param" Library="EFA54406" Id="F6E63E4F"/>
@@ -123732,6 +123764,26 @@
         <Element Type="Param" Id="B7FAF84A">
             <ParameterDef Type="ParamDef" Library="Ntve" Id="00000213"/>
             <Parameter Type="ParamDef" Library="EFA54406" Id="1A293921"/>
+        </Element>
+        <Element Type="FunctionCall" Id="9DD7B39A">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000003"/>
+            <Parameter Type="Param" Library="EFA54406" Id="6997081A"/>
+            <Parameter Type="Param" Library="EFA54406" Id="CF59F0A8"/>
+            <Parameter Type="Param" Library="EFA54406" Id="AEDFB28C"/>
+        </Element>
+        <Element Type="Param" Id="6997081A">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
+            <Variable Type="Variable" Library="EFA54406" Id="43E0D5BC"/>
+        </Element>
+        <Element Type="Param" Id="CF59F0A8">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
+            <Preset Type="PresetValue" Library="Ntve" Id="1E7A4625"/>
+        </Element>
+        <Element Type="Param" Id="AEDFB28C">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
+            <Value>false</Value>
+            <ValueType Type="bool"/>
         </Element>
         <Element Type="FunctionDef" Id="4E345C13">
             <FlagAction/>
@@ -187758,6 +187810,7 @@
             <Action Type="FunctionCall" Library="EFA54406" Id="0DBA82E6"/>
             <Action Type="Comment" Library="EFA54406" Id="9EDE7F62"/>
             <Action Type="FunctionCall" Library="EFA54406" Id="A40C5D48"/>
+            <Action Type="FunctionCall" Library="EFA54406" Id="F7FCF8BD"/>
         </Element>
         <Element Type="FunctionCall" Id="90046B42">
             <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000292"/>
@@ -188211,6 +188264,30 @@
             <Preset Type="PresetValue" Library="Ntve" Id="1E7A4625"/>
         </Element>
         <Element Type="Param" Id="E6C9E331">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
+            <Value>false</Value>
+            <ValueType Type="bool"/>
+        </Element>
+        <Element Type="FunctionCall" Id="F7FCF8BD">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000137"/>
+            <FunctionCall Type="FunctionCall" Library="EFA54406" Id="261F579A"/>
+        </Element>
+        <Element Type="FunctionCall" Id="261F579A">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000003"/>
+            <Parameter Type="Param" Library="EFA54406" Id="D0340975"/>
+            <Parameter Type="Param" Library="EFA54406" Id="E1B51A56"/>
+            <Parameter Type="Param" Library="EFA54406" Id="2B5F8925"/>
+        </Element>
+        <Element Type="Param" Id="D0340975">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
+            <Variable Type="Variable" Library="EFA54406" Id="43E0D5BC"/>
+        </Element>
+        <Element Type="Param" Id="E1B51A56">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
+            <Preset Type="PresetValue" Library="Ntve" Id="1E7A4625"/>
+        </Element>
+        <Element Type="Param" Id="2B5F8925">
             <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
             <Value>false</Value>
             <ValueType Type="bool"/>
@@ -209974,7 +210051,7 @@
             <Action Type="FunctionCall" Library="EFA54406" Id="0D3AC9AA"/>
             <Action Type="FunctionCall" Library="EFA54406" Id="FD6472FC"/>
             <Action Type="FunctionCall" Library="EFA54406" Id="4FA832F9"/>
-            <Action Type="FunctionCall" Library="EFA54406" Id="E2362A86"/>
+            <Action Type="FunctionCall" Library="EFA54406" Id="3B4800D8"/>
             <Action Type="FunctionCall" Library="EFA54406" Id="04FB650D"/>
             <Action Type="FunctionCall" Library="EFA54406" Id="A67A8126"/>
             <Action Type="FunctionCall" Library="EFA54406" Id="FFBA891E"/>
@@ -210609,8 +210686,14 @@
             <ParameterDef Type="ParamDef" Library="Ntve" Id="CB9F19F9"/>
             <Variable Type="Variable" Library="EFA54406" Id="D4F6710C"/>
         </Element>
+        <Element Type="FunctionCall" Id="3B4800D8">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000137"/>
+            <FunctionCall Type="FunctionCall" Library="EFA54406" Id="E2362A86"/>
+            <FunctionCall Type="FunctionCall" Library="EFA54406" Id="0F0FA7AC"/>
+        </Element>
         <Element Type="FunctionCall" Id="E2362A86">
             <FunctionDef Type="FunctionDef" Library="EFA54406" Id="36F6B028"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000004"/>
             <Parameter Type="Param" Library="EFA54406" Id="D0A23EE6"/>
             <Parameter Type="Param" Library="EFA54406" Id="7BD45175"/>
             <Parameter Type="Param" Library="EFA54406" Id="007A5E5C"/>
@@ -210629,6 +210712,26 @@
             <ParameterDef Type="ParamDef" Library="EFA54406" Id="9A1BE2F9"/>
             <Value>Congratulations! You have beaten the StarCraft 2 Wings of Liberty Campaign. Thank you for playing! It would not have been possible without you</Value>
             <ValueType Type="string"/>
+        </Element>
+        <Element Type="FunctionCall" Id="0F0FA7AC">
+            <FunctionDef Type="FunctionDef" Library="Ntve" Id="C439C375"/>
+            <SubFunctionType Type="SubFuncType" Library="Ntve" Id="00000003"/>
+            <Parameter Type="Param" Library="EFA54406" Id="89ED54CF"/>
+            <Parameter Type="Param" Library="EFA54406" Id="F29FCAF0"/>
+            <Parameter Type="Param" Library="EFA54406" Id="F2EB9803"/>
+        </Element>
+        <Element Type="Param" Id="89ED54CF">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="ABB380C4"/>
+            <Variable Type="Variable" Library="EFA54406" Id="43E0D5BC"/>
+        </Element>
+        <Element Type="Param" Id="F29FCAF0">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="51567265"/>
+            <Preset Type="PresetValue" Library="Ntve" Id="1E7A4625"/>
+        </Element>
+        <Element Type="Param" Id="F2EB9803">
+            <ParameterDef Type="ParamDef" Library="Ntve" Id="4A15EC5F"/>
+            <Value>false</Value>
+            <ValueType Type="bool"/>
         </Element>
         <Element Type="FunctionCall" Id="04FB650D">
             <FunctionDef Type="FunctionDef" Library="Ntve" Id="651D9322"/>
