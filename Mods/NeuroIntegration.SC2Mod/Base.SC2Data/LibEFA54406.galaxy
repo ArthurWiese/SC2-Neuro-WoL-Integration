@@ -6404,7 +6404,12 @@ bool auto_libEFA54406_gf_VictoryScreenContext_TriggerFunc (bool testConds, bool 
     else {
         lv_victory_context = lv_victory_context + "VICTORY!";
     }
-    lv_victory_context = lv_victory_context + " - You are on the Victory screen. Here you can get statistics about the completed mission. The player can choose to close the screen and continue or replay the mission.";
+    if ((lp_mission == libCamp_ge_MapID_MapTValerian03)) {
+        lv_victory_context = lv_victory_context + " - You are on the Victory screen. Here you can get statistics about the completed mission. The player can choose to close the screen and continue to the end cutscene and credits or replay the mission.";
+    }
+    else {
+        lv_victory_context = lv_victory_context + " - You are on the Victory screen. Here you can get statistics about the completed mission. The player can choose to close the screen and continue to the intermission or replay the mission.";
+    }
     lv_temp_text = libCamp_gf_MissionName(lp_mission);
     lv_victory_context = lv_victory_context + " Mission: " + TextToString(lv_temp_text) +".";
     autoF43E42A0_val = PlayerDifficulty(1);
@@ -18066,7 +18071,12 @@ bool libEFA54406_gt_PlayerVictoryContinue_Func (bool testConds, bool runActions)
     }
 
     UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeVictoryPanel, false);
-    libEFA54406_gf_create_context("player_action", "Player chose to close the Victory screen and continue", true);
+    if ((libCamp_gv_tS_CurrentMap != libCamp_ge_MapID_MapTValerian03)) {
+        libEFA54406_gf_create_context("player_action", "Player chose to close the Victory screen and continue to the intermission", true);
+    }
+    else {
+        libEFA54406_gf_create_context("player_action", "Player chose to close the Victory screen and continue to the end cutscene and credits", true);
+    }
     Wait(1.0, c_timeReal);
     if ((libCamp_gv_tS_CurrentMap != libCamp_ge_MapID_MapTValerian03)) {
         GameOver(1, c_gameOverVictory, false, false);
