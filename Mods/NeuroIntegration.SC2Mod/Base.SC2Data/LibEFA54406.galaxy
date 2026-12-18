@@ -2040,7 +2040,6 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
     lv_lookat_map_choice = "";
 
     // Implementation
-    TriggerStop(libEFA54406_gt_AbilityEnergy);
     if ((libEFA54406_gv_ability_bar_was_created == false)) {
         TriggerExecute(libEFA54406_gt_CreateAbilityBar, true, true);
         libEFA54406_gv_first_time_show_abilities = true;
@@ -2051,8 +2050,9 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
             Wait(1.1, c_timeReal);
         }while ((libEFA54406_gv_show_ability_cd == true));
         libEFA54406_gv_show_ability_cd = true;
-        TriggerExecute(libEFA54406_gt_AbilityEnergy, true, false);
         TriggerExecute(libEFA54406_gt_ShowAbilitiesCooldown, true, false);
+        TriggerStop(libEFA54406_gt_AbilityEnergy);
+        TriggerExecute(libEFA54406_gt_AbilityEnergy, true, false);
         if ((libEFA54406_gv_unlock_all_abilities == false)) {
             lv_map_names[0] = "traynor01";
             lv_map_names[1] = "traynor02";
@@ -2315,34 +2315,20 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
                 else {
                 }
             }
-            libEFA54406_gv_level_initial_energy = lv_temp_initial_energy;
-            libEFA54406_gv_level_energy_regeneration = lv_temp_energy_regeneration;
-            libEFA54406_gv_level_get_resources = lv_temp_get_resources;
-            libEFA54406_gv_level_heal_units = lv_temp_heal_units;
-            libEFA54406_gv_level_restore_unit_energy = lv_temp_restore_unit_energy;
-            libEFA54406_gv_level_shields = lv_temp_shields;
-            libEFA54406_gv_level_buff_movement_attack_speed = lv_temp_movement_attack_speed;
-            libEFA54406_gv_level_buff_construction_production_research_speed = lv_temp_constuction_production_research_speed;
-            libEFA54406_gv_level_buff_range = lv_temp_range;
-            libEFA54406_gv_level_slow_enemies = lv_temp_slow_enemies;
-            libEFA54406_gv_level_call_structure = lv_temp_call_structure;
-            libEFA54406_gv_level_call_backup = lv_temp_call_backup;
-            libEFA54406_gv_level_nuke = lv_temp_nuke;
-            libEFA54406_gv_level_purifier_beam = lv_temp_purifier_beam;
-            libEFA54406_gv_level_initial_energy = MinI(libEFA54406_gv_level_initial_energy, 3);
-            libEFA54406_gv_level_energy_regeneration = MinI(libEFA54406_gv_level_energy_regeneration, 4);
-            libEFA54406_gv_level_get_resources = MinI(libEFA54406_gv_level_get_resources, 3);
-            libEFA54406_gv_level_heal_units = MinI(libEFA54406_gv_level_heal_units, 4);
-            libEFA54406_gv_level_restore_unit_energy = MinI(libEFA54406_gv_level_restore_unit_energy, 3);
-            libEFA54406_gv_level_shields = MinI(libEFA54406_gv_level_shields, 3);
-            libEFA54406_gv_level_buff_movement_attack_speed = MinI(libEFA54406_gv_level_buff_movement_attack_speed, 3);
-            libEFA54406_gv_level_buff_construction_production_research_speed = MinI(libEFA54406_gv_level_buff_construction_production_research_speed, 3);
-            libEFA54406_gv_level_buff_range = MinI(libEFA54406_gv_level_buff_range, 3);
-            libEFA54406_gv_level_slow_enemies = MinI(libEFA54406_gv_level_slow_enemies, 3);
-            libEFA54406_gv_level_call_structure = MinI(libEFA54406_gv_level_call_structure, 3);
-            libEFA54406_gv_level_call_backup = MinI(libEFA54406_gv_level_call_backup, 3);
-            libEFA54406_gv_level_nuke = MinI(libEFA54406_gv_level_nuke, 4);
-            libEFA54406_gv_level_purifier_beam = MinI(libEFA54406_gv_level_purifier_beam, 3);
+            libEFA54406_gv_level_initial_energy = MinI(lv_temp_initial_energy, 3);
+            libEFA54406_gv_level_energy_regeneration = MinI(lv_temp_energy_regeneration, 4);
+            libEFA54406_gv_level_get_resources = MinI(lv_temp_get_resources, 3);
+            libEFA54406_gv_level_heal_units = MinI(lv_temp_heal_units, 4);
+            libEFA54406_gv_level_restore_unit_energy = MinI(lv_temp_restore_unit_energy, 3);
+            libEFA54406_gv_level_shields = MinI(lv_temp_shields, 3);
+            libEFA54406_gv_level_buff_movement_attack_speed = MinI(lv_temp_movement_attack_speed, 3);
+            libEFA54406_gv_level_buff_construction_production_research_speed = MinI(lv_temp_constuction_production_research_speed, 3);
+            libEFA54406_gv_level_buff_range = MinI(lv_temp_range, 3);
+            libEFA54406_gv_level_slow_enemies = MinI(lv_temp_slow_enemies, 3);
+            libEFA54406_gv_level_call_structure = MinI(lv_temp_call_structure, 3);
+            libEFA54406_gv_level_call_backup = MinI(lv_temp_call_backup, 3);
+            libEFA54406_gv_level_nuke = MinI(lv_temp_nuke, 4);
+            libEFA54406_gv_level_purifier_beam = MinI(lv_temp_purifier_beam, 3);
         }
         else {
             libEFA54406_gv_level_initial_energy = 3;
@@ -3036,6 +3022,7 @@ bool auto_libEFA54406_gf_ShowAbilities_TriggerFunc (bool testConds, bool runActi
         libEFA54406_gv_previous_choice_on_map = "";
     }
     else {
+        TriggerStop(libEFA54406_gt_AbilityEnergy);
         DialogSetVisible(libEFA54406_gv_energy_dialog, PlayerGroupAll(), false);
         DialogSetVisible(libEFA54406_gv_abilities_top_bar, PlayerGroupAll(), false);
         DialogSetVisible(libEFA54406_gv_abilities_info, PlayerGroupAll(), false);
@@ -8368,7 +8355,7 @@ bool auto_libEFA54406_gf_NeuroCallsMercenary_TriggerFunc (bool testConds, bool r
             lv_needed_gas = 200;
         }
     }
-    else if (auto39367DFB_val == "Dukes Revenge") {
+    else if (auto39367DFB_val == "Jacksons Revenge") {
         lv_ability_command = AbilityCommand("SummonMercenaries", 15);
         lv_needed_supply = 6;
         if ((libEFA54406_gv_command_mode_is_enabled == false)) {
@@ -9183,6 +9170,7 @@ bool libEFA54406_gt_Executeactionsglobal_Func (bool testConds, bool runActions) 
     BankLoad("NeuroIntegration", 1);
     BankWait(BankLastCreated());
     libEFA54406_gv_bankwriteallowed = true;
+    TriggerExecute(libEFA54406_gt_ReminderMessage, true, false);
     TriggerExecute(libEFA54406_gt_PlayerActivityContext, true, false);
     Wait(libEFA54406_gv_game_write_window, c_timeReal);
     libEFA54406_gv_bankwriteallowed = false;
@@ -9799,7 +9787,7 @@ bool libEFA54406_gt_AbilityEnergy_Func (bool testConds, bool runActions) {
         Wait(0.1, c_timeGame);
         if ((libEFA54406_gv_is_blocking == false)) {
             if ((libEFA54406_gv_infinite_energy == false)) {
-                libEFA54406_gv_current_energy = MinF((libEFA54406_gv_current_energy + (0.028 * libEFA54406_gv_energy_regen_rate)), libEFA54406_gv_max_energy);
+                libEFA54406_gv_current_energy = MinF((libEFA54406_gv_current_energy + (0.033 * libEFA54406_gv_energy_regen_rate)), libEFA54406_gv_max_energy);
                 libEFA54406_gv_energy_label_text = (IntToText(FixedToInt(libEFA54406_gv_current_energy)) + StringExternal("Param/Value/lib_EFA54406_D42215F5") + IntToText(FixedToInt(libEFA54406_gv_max_energy)));
                 libNtve_gf_SetDialogItemText(libEFA54406_gv_energy_label, libEFA54406_gv_energy_label_text, PlayerGroupAll());
             }
@@ -10300,12 +10288,7 @@ void libEFA54406_gt_AbilityEnergy_Init () {
 // Trigger: Show Abilities Info
 //--------------------------------------------------------------------------------------------------
 bool libEFA54406_gt_ShowAbilitiesInfo_Func (bool testConds, bool runActions) {
-    // Variable Declarations
-    int lv_test;
-
     // Automatic Variable Declarations
-    // Variable Initialization
-
     // Conditions
     if (testConds) {
         if (!((EventDialogControl() == libEFA54406_gv_top_bar_abilities_info_button))) {
@@ -10356,10 +10339,15 @@ bool libEFA54406_gt_CloseAbilitiesInfo_Func (bool testConds, bool runActions) {
         return true;
     }
 
-    DialogSetVisible(libEFA54406_gv_abilities_info, PlayerGroupAll(), false);
-    DialogSetVisible(libEFA54406_gv_standard_dialog, PlayerGroupAll(), false);
-    libEFA54406_gv_abilities_info_is_showing = false;
-    libEFA54406_gf_ShowAbilities(true);
+    if ((libEFA54406_gv_is_intermission == false)) {
+        DialogSetVisible(libEFA54406_gv_abilities_info, PlayerGroupAll(), false);
+        DialogSetVisible(libEFA54406_gv_standard_dialog, PlayerGroupAll(), false);
+        libEFA54406_gv_abilities_info_is_showing = false;
+        libEFA54406_gf_ShowAbilities(true);
+    }
+    else {
+        DialogSetVisible(libEFA54406_gv_abilities_info, PlayerGroupAll(), false);
+    }
     return true;
 }
 
@@ -10570,6 +10558,120 @@ bool libEFA54406_gt_Playerchatmessage_Func (bool testConds, bool runActions) {
 void libEFA54406_gt_Playerchatmessage_Init () {
     libEFA54406_gt_Playerchatmessage = TriggerCreate("libEFA54406_gt_Playerchatmessage_Func");
     TriggerAddEventChatMessage(libEFA54406_gt_Playerchatmessage, c_playerAny, "", false);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Trigger: Reminder Message
+//--------------------------------------------------------------------------------------------------
+bool libEFA54406_gt_ReminderMessage_Func (bool testConds, bool runActions) {
+    // Variable Declarations
+    string lv_reminder_message_part;
+    unitgroup lv_player_units;
+    unitgroup lv_lookingat_group;
+    unitgroup lv_lookingat_group_2;
+
+    // Automatic Variable Declarations
+    // Variable Initialization
+    lv_reminder_message_part = "";
+    lv_player_units = UnitGroupEmpty();
+    lv_lookingat_group = UnitGroupEmpty();
+    lv_lookingat_group_2 = UnitGroupEmpty();
+
+    // Conditions
+    if (testConds) {
+        if (!((TriggerIsEnabled(TriggerGetCurrent()) == true))) {
+            return false;
+        }
+
+        if (!((libEFA54406_gv_is_intermission == false))) {
+            return false;
+        }
+
+        if (!((libEFA54406_gv_is_blocking == false))) {
+            return false;
+        }
+
+        if (!((libEFA54406_gv_is_nobuild == false))) {
+            return false;
+        }
+    }
+
+    // Actions
+    if (!runActions) {
+        return true;
+    }
+
+    TriggerEnable(TriggerGetCurrent(), false);
+    lv_player_units = UnitGroup(null, 1, RegionPlayableMap(), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    if ((libEFA54406_gv_is_protoss == false)) {
+        UnitGroupAddUnitGroup(lv_lookingat_group, UnitGroupFilter("CommandCenter", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+        UnitGroupAddUnitGroup(lv_lookingat_group, UnitGroupFilter("OrbitalCommand", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+        UnitGroupAddUnitGroup(lv_lookingat_group, UnitGroupFilter("PlanetaryFortress", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+        UnitGroupAddUnitGroup(lv_lookingat_group_2, UnitGroupFilter("SCV", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+        if ((UnitGroupCount(lv_lookingat_group, c_unitCountAlive) != 0) && ((UnitGroupCount(lv_lookingat_group_2, c_unitCountAlive) <= 25) || (PlayerGetPropertyInt(1, c_playerPropMinerals) <= 1000) || (PlayerGetPropertyInt(1, c_playerPropVespene) <= 500))) {
+            if ((lv_reminder_message_part == "")) {
+                lv_reminder_message_part = "Produce SCVs to gather more resources, build structures and repair units";
+            }
+            else {
+                lv_reminder_message_part = (lv_reminder_message_part + "; " + "Produce SCVs to gather more resources, build structures and repair units");
+            }
+        }
+
+    }
+    else {
+        UnitGroupAddUnitGroup(lv_lookingat_group, UnitGroupFilter("Nexus", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+        UnitGroupAddUnitGroup(lv_lookingat_group_2, UnitGroupFilter("Probe", c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0));
+        if ((UnitGroupCount(lv_lookingat_group, c_unitCountAlive) != 0) && ((UnitGroupCount(lv_lookingat_group_2, c_unitCountAlive) <= 25) || (PlayerGetPropertyInt(1, c_playerPropMinerals) <= 1000) || (PlayerGetPropertyInt(1, c_playerPropVespene) <= 500))) {
+            if ((lv_reminder_message_part == "")) {
+                lv_reminder_message_part = "Produce Probes to gather more resources and build structures";
+            }
+            else {
+                lv_reminder_message_part = (lv_reminder_message_part + "; " + "Produce Probes to gather more resources and build structures");
+            }
+        }
+
+    }
+    if ((libEFA54406_gv_neuro_can_produce_units == true) && (PlayerGetPropertyInt(1, c_playerPropSuppliesUsed) <= 190) && (PlayerGetPropertyInt(1, c_playerPropSuppliesUsed) <= (PlayerGetPropertyInt(1, c_playerPropSuppliesMade) - 6))) {
+        if ((lv_reminder_message_part == "")) {
+            lv_reminder_message_part = "Produce units to build up your army";
+        }
+        else {
+            lv_reminder_message_part = (lv_reminder_message_part + "; " + "Produce units to build up your army");
+        }
+    }
+
+    if ((libEFA54406_gv_neuro_can_call_mercenaries == true) && (PlayerGetPropertyInt(1, c_playerPropSuppliesUsed) <= 190) && (PlayerGetPropertyInt(1, c_playerPropSuppliesUsed) <= (PlayerGetPropertyInt(1, c_playerPropSuppliesMade) - 6))) {
+        if ((lv_reminder_message_part == "")) {
+            lv_reminder_message_part = "Call powerful mercenaries to strengthen your army";
+        }
+        else {
+            lv_reminder_message_part = (lv_reminder_message_part + "; " + "Call powerful mercenaries to strengthen your army");
+        }
+    }
+
+    if ((libEFA54406_gv_neuro_can_research_upgrades == true)) {
+        if ((lv_reminder_message_part == "")) {
+            lv_reminder_message_part = "Research upgrades to gain an edge over the enemy";
+        }
+        else {
+            lv_reminder_message_part = (lv_reminder_message_part + "; " + "Research upgrades to gain an edge over the enemy");
+        }
+    }
+
+    if ((lv_reminder_message_part == "")) {
+        Wait(5.0, c_timeReal);
+    }
+    else {
+        libEFA54406_gf_create_context("reminder_message", ("REMINDER. Helpful things you can do: " + lv_reminder_message_part), true);
+        Wait(30.0, c_timeReal);
+    }
+    TriggerEnable(TriggerGetCurrent(), true);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void libEFA54406_gt_ReminderMessage_Init () {
+    libEFA54406_gt_ReminderMessage = TriggerCreate("libEFA54406_gt_ReminderMessage_Func");
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -16211,6 +16313,7 @@ bool libEFA54406_gt_NeuroCanProduceUnits_Func (bool testConds, bool runActions) 
     lv_action_description = StringReplaceWord(lv_action_description, "Carrier", "Carrier (234M/167V|6S|80s)", c_stringReplaceAll, c_stringCase);
     if ((lv_producable_units == "") && (lv_allowed_blocked_units == "")) {
         libEFA54406_gf_create_action_1_arg("produce_unit", false, "", "string", -1);
+        libEFA54406_gv_neuro_can_produce_units = false;
         return true;
     }
 
@@ -16222,27 +16325,30 @@ bool libEFA54406_gt_NeuroCanProduceUnits_Func (bool testConds, bool runActions) 
         else {
             libEFA54406_gf_create_action_1_arg("produce_unit", false, "", "string", -1);
         }
+        libEFA54406_gv_neuro_can_produce_units = false;
         return true;
     }
 
     if ((lv_allowed_blocked_units == "")) {
         lv_action_description = "Start producing units. Units you produce cost only half the resources and take 2/3 the time to produce than if a player does it. Units you can produce in this format <Name> (Mineral cost/Vespene Gas cost|Supply cost|Production time in seconds): " + lv_action_description + ". You can request up to five units at the same time.";
         if ((libEFA54406_gv_command_mode_is_enabled == false)) {
-            libEFA54406_gf_create_action_2_arg("produce_unit", true, lv_action_description, "string(" + lv_producable_units + ")", "int(1,5)", -1);
+            libEFA54406_gf_create_action_2_arg("produce_unit", true, lv_action_description, "string(" + lv_producable_units + ")", "int(1,10)", -1);
         }
         else {
             libEFA54406_gf_create_action_2_arg("produce_unit", true, "Start producing units", "string(" + lv_producable_units + ")", "int(1,25)", -1);
         }
+        libEFA54406_gv_neuro_can_produce_units = true;
         return true;
     }
 
     lv_action_description = "Start producing units. Units you produce cost only half the resources and take 2/3 the time to produce than if a player does it. Units you can produce in this format <Name> (Mineral cost/Vespene Gas cost|Supply cost|Production time in seconds): " + lv_action_description + ". Units you could produce if the player builds the structure: " + lv_allowed_blocked_units+ "You can request up to five units at the same time.";
     if ((libEFA54406_gv_command_mode_is_enabled == false)) {
-        libEFA54406_gf_create_action_2_arg("produce_unit", true, lv_action_description, "string(" + lv_producable_units + ")", "int(1,5)", -1);
+        libEFA54406_gf_create_action_2_arg("produce_unit", true, lv_action_description, "string(" + lv_producable_units + ")", "int(1,10)", -1);
     }
     else {
         libEFA54406_gf_create_action_2_arg("produce_unit", true, "Start producing units", "string(" + lv_producable_units + ")", "int(1,25)", -1);
     }
+    libEFA54406_gv_neuro_can_produce_units = true;
     return true;
 }
 
@@ -16426,18 +16532,18 @@ bool libEFA54406_gt_NeuroCanCallMercenaries_Func (bool testConds, bool runAction
             if ((UnitCheckAbilCmdState(lv_merc_compound_unit, AbilityCommand("SummonMercenaries", 7), c_cmdStateHidden | c_cmdStateExecuting | c_cmdStateDisabled) == false) && (UnitCheckAbilCmdState(lv_merc_compound_unit, AbilityCommand("SummonMercenaries", 7), c_cmdStateHasCharges) == true)) {
                 if ((UnitCheckAbilCmdState(lv_merc_compound_unit, AbilityCommand("SummonMercenaries", 7), c_cmdStateCooldown) == true)) {
                     if ((lv_cooldown_units == "")) {
-                        lv_cooldown_units = "Dukes Revenge";
+                        lv_cooldown_units = "Jacksons Revenge";
                     }
                     else {
-                        lv_cooldown_units = (lv_cooldown_units + ", Dukes Revenge");
+                        lv_cooldown_units = (lv_cooldown_units + ", Jacksons Revenge");
                     }
                 }
                 else {
                     if ((lv_callable_units == "")) {
-                        lv_callable_units = "Dukes Revenge";
+                        lv_callable_units = "Jacksons Revenge";
                     }
                     else {
-                        lv_callable_units = (lv_callable_units + ", Dukes Revenge");
+                        lv_callable_units = (lv_callable_units + ", Jacksons Revenge");
                     }
                 }
             }
@@ -16450,9 +16556,10 @@ bool libEFA54406_gt_NeuroCanCallMercenaries_Func (bool testConds, bool runAction
             lv_action_description = StringReplaceWord(lv_action_description, "Siege Breakers", "Siege Breakers - 2 Elite Siege Tanks (267M/134V|6S)", c_stringReplaceAll, c_stringCase);
             lv_action_description = StringReplaceWord(lv_action_description, "Hels Angels", "Hels Angels - 3 Elite Vikings (267M/200V|6S)", c_stringReplaceAll, c_stringCase);
             lv_action_description = StringReplaceWord(lv_action_description, "Dusk Wings", "Dusk Wings - 2 Elite Banshees (234M/134V|6S)", c_stringReplaceAll, c_stringCase);
-            lv_action_description = StringReplaceWord(lv_action_description, "Dukes Revenge", "Dukes Revenge - 1 Elite Battlecruiser (267M/200V|6S)", c_stringReplaceAll, c_stringCase);
+            lv_action_description = StringReplaceWord(lv_action_description, "Jacksons Revenge", "Jacksons Revenge - 1 Elite Battlecruiser (267M/200V|6S)", c_stringReplaceAll, c_stringCase);
             if ((lv_callable_units == "") && (lv_cooldown_units == "")) {
                 libEFA54406_gf_create_action_1_arg("call_merc", false, "", "string", -1);
+                libEFA54406_gv_neuro_can_call_mercenaries = false;
                 return true;
             }
 
@@ -16464,6 +16571,7 @@ bool libEFA54406_gt_NeuroCanCallMercenaries_Func (bool testConds, bool runAction
                 else {
                     libEFA54406_gf_create_action_1_arg("call_merc", false, "", "string", -1);
                 }
+                libEFA54406_gv_neuro_can_call_mercenaries = false;
                 return true;
             }
 
@@ -16475,6 +16583,7 @@ bool libEFA54406_gt_NeuroCanCallMercenaries_Func (bool testConds, bool runAction
                 else {
                     libEFA54406_gf_create_action_1_arg("call_merc", true, "Call mercenaries", "string(" + lv_callable_units + ")", -1);
                 }
+                libEFA54406_gv_neuro_can_call_mercenaries = true;
                 return true;
             }
 
@@ -16485,6 +16594,7 @@ bool libEFA54406_gt_NeuroCanCallMercenaries_Func (bool testConds, bool runAction
             else {
                 libEFA54406_gf_create_action_1_arg("call_merc", true, "Call mercenaries", "string(" + lv_callable_units + ")", -1);
             }
+            libEFA54406_gv_neuro_can_call_mercenaries = true;
         }
         else {
             libEFA54406_gf_create_action_1_arg("call_merc", false, "", "string", -1);
@@ -16941,6 +17051,7 @@ bool libEFA54406_gt_NeuroCanResearchUpgrades_Func (bool testConds, bool runActio
     }
     if ((lv_available_research == "")) {
         libEFA54406_gf_create_action_1_arg("research_upgrade", false, "", "string", -1);
+        libEFA54406_gv_neuro_can_research_upgrades = false;
         return true;
     }
 
@@ -16951,6 +17062,7 @@ bool libEFA54406_gt_NeuroCanResearchUpgrades_Func (bool testConds, bool runActio
     else {
         libEFA54406_gf_create_action_1_arg("research_upgrade", true, "Research an upgrade", "string(" + lv_actions + ")", -1);
     }
+    libEFA54406_gv_neuro_can_research_upgrades = true;
     return true;
 }
 
@@ -18260,6 +18372,7 @@ void libEFA54406_InitTriggers () {
     libEFA54406_gt_StartupContext_Init();
     libEFA54406_gt_StartupContextCooldown_Init();
     libEFA54406_gt_Playerchatmessage_Init();
+    libEFA54406_gt_ReminderMessage_Init();
     libEFA54406_gt_NydusWormSpawnsCloseBy_Init();
     libEFA54406_gt_PlayerActivityContext_Init();
     libEFA54406_gt_UnitAttackedWeapon_Init();

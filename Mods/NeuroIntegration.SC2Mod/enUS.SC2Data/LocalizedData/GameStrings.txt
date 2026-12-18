@@ -417,7 +417,7 @@ Param/Value/lib_EFA54406_A4E547C3=<c val="00FF00">NEW</c> - <c val="FFFF00">Init
 Param/Value/lib_EFA54406_A4E5DAED=<s val="BattlenetSmallButton">LVL 3</s>
 Param/Value/lib_EFA54406_A4F6CF1A= used the <c val="FFFF00">Heal Ability</c>. All units <c val="00FF00">healed</c> by <c val="00FF00">25%</c>
 Param/Value/lib_EFA54406_A589C53B=→ <c val="FFFF00">Range Up Level 2</c> - Large Range Up: Increases Weapon and Sight Range for all units by +4 (<c val="0080FF">100</c>)
-Param/Value/lib_EFA54406_A5C0D4D5=<s val="ChallengeScreenText">SC2 Neuro API Integration developed by <c val="FFFF00">ArthurW<n/></c>Neuro WoL Integration developed by <c val="FFFF00">ArthurW</c><n/>Additional work and ideas for the Neuro WoL Integration by <c val="FFFF00">zenga</c></s>
+Param/Value/lib_EFA54406_A5C0D4D5=<s val="ChallengeScreenText">SC2 Neuro API Integration developed by <c val="FFFF00">ArthurW<n/></c>Neuro WoL Integration developed by <c val="FFFF00">ArthurW</c><n/>Additional work and ideas for the Neuro WoL Integration by <c val="FFFF00">Zenga</c></s>
 Param/Value/lib_EFA54406_A76313CF=<s val="BattlenetSmallButton">LVL 1</s>
 Param/Value/lib_EFA54406_A77DF87F=→ <c val="FFFF00">Initial Energy Level 1</c> - Increases initial <c val="0080FF">Energy</c>: 50→<c val="00FF00">125</c>
 Param/Value/lib_EFA54406_A8C76FF5= used the <c val="FFFF00">Building Speed Ability</c>. <c val="00FF00">Increased Construction, Production</c> and <c val="00FF00">Research Speed</c> by <c val="00FF00">75%</c> for <c val="00FF00">25s</c>
