@@ -340,6 +340,7 @@ Param/Value/lib_EFA54406_74E46320=
 Param/Value/lib_EFA54406_74EE5DF7=<c val="FFFF00">Energy Regeneration Level 3</c> - Current <c val="0080FF">Energy</c> regeneration rate: 137.5%
 Param/Value/lib_EFA54406_74FE864E=Purifier Beam is not available
 Param/Value/lib_EFA54406_75170F41=<c val="FFFF00">???</c> - Not yet available
+Param/Value/lib_EFA54406_76DC8CBF= is calling a merc:<n/>
 Param/Value/lib_EFA54406_7798B7E7= used the <c val="FFFF00">Restore Energy Ability (Great Energy Restoration)</c>. All units <c val="00FF00">Energy restored</c> by <c val="00FF00">67%</c>
 Param/Value/lib_EFA54406_77A3E573=<c val="FFFF00">Purifier Beam Level 0</c>
 Param/Value/lib_EFA54406_77BE53AF=<s val="BattlenetSmallButton">LVL 2</s>
@@ -393,6 +394,7 @@ Param/Value/lib_EFA54406_93B25702=<c val="FFFF00">Range Up Level 3</c> - Increas
 Param/Value/lib_EFA54406_93FBA11F=<c val="00FF00">NEW</c> - <c val="FFFF00">Range Up Level 0</c>
 Param/Value/lib_EFA54406_9463B14D=Purifier Beam
 Param/Value/lib_EFA54406_94C56D79=You don't have enough <c val="0080FF">Energy</c> to call down a <c val="FFFF00">Barracks</c>
+Param/Value/lib_EFA54406_95288D95= is researching:<n/>
 Param/Value/lib_EFA54406_959E3B32=→ <c val="FFFF00">Energy Regeneration Level 4</c> - Increases <c val="0080FF">Energy</c>  regeneration rate to <c val="00FF00">150%</c>
 Param/Value/lib_EFA54406_9976AF65=<s val="BattlenetSmallButton">LVL 4</s>
 Param/Value/lib_EFA54406_99994641= used the <c val="FFFF00">Restore Energy Ability</c>. All units <c val="00FF00">Energy restored</c> by <c val="00FF00">33%</c>

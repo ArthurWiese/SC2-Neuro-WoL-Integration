@@ -8253,6 +8253,7 @@ bool auto_libEFA54406_gf_NeuroCallsMercenary_TriggerFunc (bool testConds, bool r
     int lv_needed_supply;
     bool lv_not_enough_supply;
     unitgroup lv_mercenary_compounds;
+    unitgroup lv_selected_units;
     unit lv_unit;
     unit lv_merc_compound_unit;
     bool lv_merc_compound_exists;
@@ -8262,9 +8263,12 @@ bool auto_libEFA54406_gf_NeuroCallsMercenary_TriggerFunc (bool testConds, bool r
     string auto39367DFB_val;
     unitgroup auto975B71AB_g;
     int auto975B71AB_u;
+    unitgroup auto2D457609_g;
+    int auto2D457609_u;
 
     // Variable Initialization
     lv_mercenary_compounds = UnitGroupEmpty();
+    lv_selected_units = UnitGroupEmpty();
 
     // Implementation
     lv_mineral_count = PlayerGetPropertyInt(1, c_playerPropMinerals);
@@ -8272,6 +8276,7 @@ bool auto_libEFA54406_gf_NeuroCallsMercenary_TriggerFunc (bool testConds, bool r
     lv_supply_count = PlayerGetPropertyInt(1, c_playerPropSuppliesUsed);
     lv_supply_limit_count = PlayerGetPropertyInt(1, c_playerPropSuppliesLimit);
     lv_supply_max_count = MinI(lv_supply_limit_count, PlayerGetPropertyInt(1, c_playerPropSuppliesMade));
+    lv_selected_units = UnitGroupFilter(null, 1, UnitGroupSelected(1), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
     auto39367DFB_val = lp_merc_to_call;
     if (auto39367DFB_val == "War Pigs") {
         lv_ability_command = AbilityCommand("SummonMercenaries", 8);
@@ -8399,7 +8404,7 @@ bool auto_libEFA54406_gf_NeuroCallsMercenary_TriggerFunc (bool testConds, bool r
         return true;
     }
 
-    lv_mercenary_compounds = UnitGroup("MercCompound", 1, RegionPlayableMap(), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    lv_mercenary_compounds = UnitGroupFilter("MercCompound", c_playerAny, lv_selected_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
     auto975B71AB_g = lv_mercenary_compounds;
     auto975B71AB_u = UnitGroupCount(auto975B71AB_g, c_unitCountAll);
     for (;; auto975B71AB_u -= 1) {
@@ -8412,6 +8417,27 @@ bool auto_libEFA54406_gf_NeuroCallsMercenary_TriggerFunc (bool testConds, bool r
         if ((UnitCheckAbilCmdState(lv_merc_compound_unit, lv_ability_command, c_cmdStateHidden | c_cmdStateExecuting | c_cmdStateDisabled | c_cmdStateCooldown) == false) && (UnitCheckAbilCmdState(lv_merc_compound_unit, lv_ability_command, c_cmdStateHasCharges) == true)) {
             UnitIssueOrder(lv_merc_compound_unit, Order(lv_ability_command), c_orderQueueAddToEnd);
             TextTagCreate((libEFA54406_gv_displayNameText + StringExternal("Param/Value/lib_EFA54406_89A5D568") + TextWithColor(StringToText(lp_merc_to_call), Color(100.00, 100.00, 0.00))), 24, UnitGetPosition(lv_merc_compound_unit), 1.0, true, false, PlayerGroupAll());
+            TextTagSetVelocity(TextTagLastCreated(), 0.4, 90.0);
+            TextTagSetTime(TextTagLastCreated(), c_textTagTimeFadeOut, 3.0);
+            TextTagSetTime(TextTagLastCreated(), c_textTagTimeFadeDuration, 5.0);
+            return true;
+        }
+
+    }
+
+    lv_mercenary_compounds = UnitGroup("MercCompound", 1, RegionPlayableMap(), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    auto2D457609_g = lv_mercenary_compounds;
+    auto2D457609_u = UnitGroupCount(auto2D457609_g, c_unitCountAll);
+    for (;; auto2D457609_u -= 1) {
+        lv_unit = UnitGroupUnitFromEnd(auto2D457609_g, auto2D457609_u);
+        if (lv_unit == null) { break; }
+        lv_merc_compound_exists = true;
+    }
+    if ((lv_merc_compound_exists == true)) {
+        lv_merc_compound_unit = UnitGroupUnit(lv_mercenary_compounds, 1);
+        if ((UnitCheckAbilCmdState(lv_merc_compound_unit, lv_ability_command, c_cmdStateHidden | c_cmdStateExecuting | c_cmdStateDisabled | c_cmdStateCooldown) == false) && (UnitCheckAbilCmdState(lv_merc_compound_unit, lv_ability_command, c_cmdStateHasCharges) == true)) {
+            UnitIssueOrder(lv_merc_compound_unit, Order(lv_ability_command), c_orderQueueAddToEnd);
+            TextTagCreate((libEFA54406_gv_displayNameText + StringExternal("Param/Value/lib_EFA54406_76DC8CBF") + TextWithColor(StringToText(lp_merc_to_call), Color(100.00, 100.00, 0.00))), 24, UnitGetPosition(lv_merc_compound_unit), 1.0, true, false, PlayerGroupAll());
             TextTagSetVelocity(TextTagLastCreated(), 0.4, 90.0);
             TextTagSetTime(TextTagLastCreated(), c_textTagTimeFadeOut, 3.0);
             TextTagSetTime(TextTagLastCreated(), c_textTagTimeFadeDuration, 5.0);
@@ -8446,6 +8472,7 @@ void libEFA54406_gf_NeuroReseachesUpgrade (string lp_upgrade_to_research) {
     bool lv_not_enough_resources;
     string lv_needed_production_building;
     unitgroup lv_player_units;
+    unitgroup lv_selected_units;
     unitgroup lv_lookingat_group;
     unit lv_unit;
     unit lv_research_unit;
@@ -8461,15 +8488,19 @@ void libEFA54406_gf_NeuroReseachesUpgrade (string lp_upgrade_to_research) {
     string auto3BC643FD_val;
     unitgroup auto32CFF115_g;
     int auto32CFF115_u;
+    unitgroup auto5DBC139F_g;
+    int auto5DBC139F_u;
 
     // Variable Initialization
     lv_player_units = UnitGroupEmpty();
+    lv_selected_units = UnitGroupEmpty();
     lv_lookingat_group = UnitGroupEmpty();
 
     // Implementation
     lv_mineral_count = PlayerGetPropertyInt(1, c_playerPropMinerals);
     lv_gas_count = PlayerGetPropertyInt(1, c_playerPropVespene);
     lv_player_units = UnitGroup(null, 1, RegionPlayableMap(), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    lv_selected_units = UnitGroupFilter(null, 1, UnitGroupSelected(1), UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
     if ((libEFA54406_gv_is_protoss == false)) {
         if ((libCamp_gf_StoryResearchStateCheck(libCamp_ge_StoryResearchID_ResearchP11UltraCapacitors, libCamp_ge_StoryResearchState_ResearchStatePurchased) == true)) {
             lv_has_capacitors = true;
@@ -8986,7 +9017,7 @@ void libEFA54406_gf_NeuroReseachesUpgrade (string lp_upgrade_to_research) {
         return ;
     }
 
-    lv_lookingat_group = UnitGroupFilter(lv_needed_production_building, c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    lv_lookingat_group = UnitGroupFilter(lv_needed_production_building, c_playerAny, lv_selected_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
     auto32CFF115_g = lv_lookingat_group;
     auto32CFF115_u = UnitGroupCount(auto32CFF115_g, c_unitCountAll);
     for (;; auto32CFF115_u -= 1) {
@@ -9004,6 +9035,33 @@ void libEFA54406_gf_NeuroReseachesUpgrade (string lp_upgrade_to_research) {
         if ((UnitCheckAbilCmdState(lv_most_available_slots_unit, lv_ability_command, c_cmdStateHidden | c_cmdStateExecuting | c_cmdStateDisabled | c_cmdStateCooldown) == false)) {
             UnitIssueOrder(lv_most_available_slots_unit, Order(lv_ability_command), c_orderQueueAddToEnd);
             TextTagCreate((libEFA54406_gv_displayNameText + StringExternal("Param/Value/lib_EFA54406_1D4EF994") + TextWithColor(StringToText(lp_upgrade_to_research), Color(100.00, 100.00, 0.00))), 24, UnitGetPosition(lv_most_available_slots_unit), 1.0, true, false, PlayerGroupAll());
+            TextTagSetVelocity(TextTagLastCreated(), 0.2, 90.0);
+            TextTagSetTime(TextTagLastCreated(), c_textTagTimeFadeOut, 6.0);
+            TextTagSetTime(TextTagLastCreated(), c_textTagTimeFadeDuration, 10.0);
+            return ;
+        }
+
+    }
+
+    lv_most_available_slots = 0;
+    lv_lookingat_group = UnitGroupFilter(lv_needed_production_building, c_playerAny, lv_player_units, UnitFilter(0, 0, (1 << c_targetFilterMissile), (1 << (c_targetFilterUnderConstruction - 32)) | (1 << (c_targetFilterDead - 32)) | (1 << (c_targetFilterHidden - 32))), 0);
+    auto5DBC139F_g = lv_lookingat_group;
+    auto5DBC139F_u = UnitGroupCount(auto5DBC139F_g, c_unitCountAll);
+    for (;; auto5DBC139F_u -= 1) {
+        lv_unit = UnitGroupUnitFromEnd(auto5DBC139F_g, auto5DBC139F_u);
+        if (lv_unit == null) { break; }
+        lv_production_exists = true;
+        lv_available_slots = UnitQueueGetProperty(lv_unit, c_unitQueuePropertyAvailable);
+        if ((lv_available_slots > lv_most_available_slots)) {
+            lv_most_available_slots = lv_available_slots;
+            lv_most_available_slots_unit = lv_unit;
+        }
+
+    }
+    if ((lv_production_exists == true)) {
+        if ((UnitCheckAbilCmdState(lv_most_available_slots_unit, lv_ability_command, c_cmdStateHidden | c_cmdStateExecuting | c_cmdStateDisabled | c_cmdStateCooldown) == false)) {
+            UnitIssueOrder(lv_most_available_slots_unit, Order(lv_ability_command), c_orderQueueAddToEnd);
+            TextTagCreate((libEFA54406_gv_displayNameText + StringExternal("Param/Value/lib_EFA54406_95288D95") + TextWithColor(StringToText(lp_upgrade_to_research), Color(100.00, 100.00, 0.00))), 24, UnitGetPosition(lv_most_available_slots_unit), 1.0, true, false, PlayerGroupAll());
             TextTagSetVelocity(TextTagLastCreated(), 0.2, 90.0);
             TextTagSetTime(TextTagLastCreated(), c_textTagTimeFadeOut, 6.0);
             TextTagSetTime(TextTagLastCreated(), c_textTagTimeFadeDuration, 10.0);
