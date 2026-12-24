@@ -1,6 +1,8 @@
 # SC2 Neuro Wings of Liberty Integration
 A custom Wings of Liberty Campaign using the [SC2 Neuro API Integration](https://github.com/ArthurWiese/SC2-Neuro-API-Integration) that offers a unique co-op experience for Neuro and a player
 
+For easy installation, [download the modded game files](https://drive.google.com/file/d/19bsTgp9FB5Y_Tfpe2CnxGvK-a75oxmHZ/view?usp=sharing) and use the [SC2 Custom Campaign Manager](https://github.com/7thAce/SC2CCM) to set the Neuro WoL Integration as the active WoL campaign
+
 Please DM me to report any issues and give feedback
 
 ## Main Features
